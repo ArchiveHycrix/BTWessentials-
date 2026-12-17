@@ -5,7 +5,7 @@ import java.nio.file.StandardCopyOption
 
 plugins { id 'java' }
 group = 'archive.essentials'
-version = '1.0.0'
+version = '1.0.1'
 java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
 
@@ -63,7 +63,7 @@ def prepare = tasks.register('prepareClient') {
 dependencies { compileOnly files(['client-named','mixin','loader','lwjgl'].collect { dep(it) }) }
 compileJava.dependsOn prepare
 jar { archiveClassifier = 'dev'; destinationDirectory = file('build/dev') }
-def releaseFile = layout.buildDirectory.file('libs/BTW-Deluxe-Client-Enhancements-1.0.0.jar')
+def releaseFile = layout.buildDirectory.file('libs/BTW-Essentials-1.0.1.jar')
 tasks.register('remapJar') {
     dependsOn jar
     inputs.files(jar.archiveFile, dep('client-named'), new File(cache,'named.tiny'), mapper, file('tools/Remap.java'))

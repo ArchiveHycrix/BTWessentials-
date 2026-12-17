@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "package": "archive.essentials.mixin",
-  "client": ["SectionMixin", "WorldViewMixin", "LightMixin", "PlayerMixin", "OptionsMixin", "EffectsMixin", "ParticleMixin"],
+  "client": ["SectionMixin", "WorldViewMixin", "LightMixin", "PlayerMixin", "OptionsMixin", "EffectsMixin", "ParticleMixin",
+             "SoundPoolMixin", "SoundManagerMixin", "AudioTickMixin"],
   "injectors": { "defaultRequire": 1 }
 }

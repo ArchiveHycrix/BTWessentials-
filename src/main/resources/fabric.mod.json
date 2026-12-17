@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "archive_essentials",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "BTW Essentials",
-  "description": "Client rendering, lighting, debug coordinates and assisted jumping for BTW CE 3.1.1.",
+  "description": "Legacy Sound Update. Mob sounds, rendering, brightness, coordinates and assisted jumping for BTW CE 3.1.1.",
   "environment": "client",
   "entrypoints": { "btw:addon": ["archive.essentials.Essentials"] },
   "mixins": ["archive_essentials.mixins.json"],
