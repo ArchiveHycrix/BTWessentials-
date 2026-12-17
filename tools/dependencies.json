@@ -1,0 +1,30 @@
+{
+  "mc": {
+    "url": "https://launcher.mojang.com/v1/objects/1703704407101cf72bd88e68579e3696ce733ecd/client.jar",
+    "sha256": "f4513e51c766cdd1d32ca8acd0835d7e16e2851ebea3f2a3b4ce5ae696baf3ae"
+  },
+  "inter": {
+    "url": "https://maven.legacyfabric.net/net/legacyfabric/intermediary/1.6.4/intermediary-1.6.4-v2.jar",
+    "sha256": "c9bfffc4d6c2ab40eab177cfcaef978f24f00a46f34c16a59e568690fc147b03"
+  },
+  "mappings": {
+    "url": "https://btw-community.github.io/btw-mvn/btw/community/mappings/1.0.3/mappings-1.0.3.jar",
+    "sha256": "485de82754b8bdd42364f9d29dc42a55ba9e6f8f9a4679958aedefce0579cfcb"
+  },
+  "btw": {
+    "url": "https://cdn.modrinth.com/data/PiC4CKoa/versions/zLnGXEI4/btwce-3.1.1-intermediary.jar",
+    "sha256": "253b06d03ec51f799474e5c1bf45a9771ca9f2265d45d3000e465e7122e0ad40"
+  },
+  "loader": {
+    "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.18.4/fabric-loader-0.18.4.jar",
+    "sha256": "ea300b841949a290641db8c137e3da205462a089a7472d8f1657179fd23bcf4a"
+  },
+  "mixin": {
+    "url": "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/sponge-mixin-0.16.5+mixin.0.8.7.jar",
+    "sha256": "bf65996f6edd93ba4061a175e2c814205c1ba694357a1e5a336c7ba5078ca376"
+  },
+  "lwjgl": {
+    "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/lwjgl/2.9.0/lwjgl-2.9.0.jar",
+    "sha256": "c5fb453896fb511a7f949090795c79773f6d6c92e4d13d1f3100f4b2e331471a"
+  }
+}

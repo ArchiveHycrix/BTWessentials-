@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "archive_essentials",
+  "version": "1.0.0",
+  "name": "BTW Essentials",
+  "description": "Client rendering, lighting, debug coordinates and assisted jumping for BTW CE 3.1.1.",
+  "environment": "client",
+  "entrypoints": { "btw:addon": ["archive.essentials.Essentials"] },
+  "mixins": ["archive_essentials.mixins.json"],
+  "custom": { "btw:addon_prefix": "Archive.Essentials", "archive_essentials:identifier": "Archive.Essentials" },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "1.6.4", "btw": "3.1.1", "java": ">=17 <=21" }
+}

@@ -1,0 +1,84 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+plugins { id 'java' }
+group = 'archive.essentials'
+version = '1.0.0'
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
+
+def cache = file('.btw-dev')
+def dep = { name -> new File(cache, name + '.jar') }
+def lockFile = file('tools/dependencies.json')
+def lock = new JsonSlurper().parse(lockFile)
+def digest = { f -> MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+def fetch = tasks.register('fetchDependencies') {
+    inputs.file(lockFile)
+    outputs.files(lock.keySet().collect { dep(it) })
+    doLast {
+        cache.mkdirs()
+        lock.each { key, spec ->
+            def dest = dep(key)
+            if (!dest.exists() || digest(dest) != spec.sha256) {
+                def tmp = File.createTempFile(key.padRight(3,'_'), '.part', cache)
+                try {
+                    new URL(spec.url).withInputStream { input -> tmp.withOutputStream { it << input } }
+                    if (digest(tmp) != spec.sha256) throw new GradleException("Invalid checksum for " + key)
+                    Files.move(tmp.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                } finally { tmp.delete() }
+            }
+        }
+    }
+}
+def mapper = file('libs/tiny-remapper-0.8.6+local-fat.jar')
+def remap = { from, to, mapping, ns1, ns2, classpath ->
+    exec {
+        executable new File(System.getProperty('java.home'), 'bin/java')
+        args '-Xmx1g', '-cp', mapper, file('tools/Remap.java'), from, to, mapping, ns1, ns2
+        args classpath
+    }
+}
+def prepare = tasks.register('prepareClient') {
+    dependsOn fetch
+    inputs.files(dep('mc'), dep('btw'), dep('inter'), dep('mappings'), mapper, file('tools/Remap.java'))
+    outputs.files(dep('client-named'), new File(cache,'named.tiny'))
+    doLast {
+        ['mappings':'named','inter':'inter'].each { key, label ->
+            new java.util.zip.ZipFile(dep(key)).withCloseable { z ->
+                new File(cache,label+'.tiny').bytes = z.getInputStream(z.getEntry('mappings/mappings.tiny')).bytes
+            }
+        }
+        remap(dep('mc'), dep('mc-inter'), new File(cache,'inter.tiny'), 'official','intermediary',[])
+        // The CE distribution contains changed classes. Vanilla supplies the remaining client classes.
+        Files.deleteIfExists(dep('client-inter').toPath())
+        ant.zip(destfile:dep('client-inter'), duplicate:'preserve', whenempty:'fail', update:false) {
+            zipfileset(src:dep('btw'), excludes:'META-INF/**')
+            zipfileset(src:dep('mc-inter'), excludes:'META-INF/**')
+        }
+        remap(dep('client-inter'),dep('client-named'),new File(cache,'named.tiny'),'intermediary','named',[])
+    }
+}
+dependencies { compileOnly files(['client-named','mixin','loader','lwjgl'].collect { dep(it) }) }
+compileJava.dependsOn prepare
+jar { archiveClassifier = 'dev'; destinationDirectory = file('build/dev') }
+def releaseFile = layout.buildDirectory.file('libs/BTW-Deluxe-Client-Enhancements-1.0.0.jar')
+tasks.register('remapJar') {
+    dependsOn jar
+    inputs.files(jar.archiveFile, dep('client-named'), new File(cache,'named.tiny'), mapper, file('tools/Remap.java'))
+    outputs.file(releaseFile)
+    doLast {
+        def out = releaseFile.get().asFile
+        out.parentFile.mkdirs()
+        remap(jar.archiveFile.get().asFile, out, new File(cache,'named.tiny'),'named','intermediary',[dep('client-named'),dep('mixin'),dep('loader')])
+    }
+}
+assemble.dependsOn remapJar
+
+tasks.register('regressionChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'archive.essentials.RegressionChecks'
+}
+check.dependsOn regressionChecks

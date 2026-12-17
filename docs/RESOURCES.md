@@ -1,0 +1,19 @@
+# Development resources
+
+| Resource | How the project uses it |
+| --- | --- |
+| Uploaded BTW Gradle example | Gradle 8.6 wrapper, Tiny Remapper 0.8.6+local, the legacy intermediary → named mapping sequence and the BTW-over-vanilla client overlay. Its properties target CE 3.1.0 despite the archive label. |
+| Uploaded BTW API examples | Uses the same BTWAddon entrypoint, initialization style and client Mixin mechanism. This archive already specifies CE 3.1.1 and Loader 0.18.4 in its properties. |
+| Uploaded CE 3.1.1 Javadoc | Signatures of the debug registry, render classes, player methods, collision queries and GUI classes. |
+| Modrinth CE 3.1.1 intermediary and release | Compiled CE implementation used for code inspection/build and the normal release used for the direct-launch test. |
+| Community mappings 1.0.3 | Maps the 1.6.4 intermediary names to legacy net.minecraft.src names. |
+
+The sample build's Loom 1.4-SNAPSHOT plugin could not be resolved in the initial build. The included Gradle project runs the community remapper directly as a local Java build tool and pins all input archives. The installed JAR contains addon classes and metadata only. Download URLs and exact SHA-256 checksums are in `tools/dependencies.json`.
+
+- [CE 3.1.1 release and development artifacts](https://modrinth.com/mod/btwce/version/3.1.1)
+- [BTW Community Maven repository](https://github.com/BTW-Community/btw-mvn)
+- [Legacy Fabric intermediary](https://maven.legacyfabric.net/net/legacyfabric/intermediary/1.6.4/)
+- [Fabric Loader mod metadata](https://wiki.fabricmc.net/documentation:fabric_mod_json_spec)
+- [Gradle Wrapper](https://github.com/gradle/gradle) (Apache 2.0)
+- [Tiny Remapper](https://github.com/FabricMC/tiny-remapper) (LGPL 3.0). The binary included in the community template is bundled as a separate development tool.
+- Community example template dedication in `tools/TEMPLATE-LICENSE.txt`.
