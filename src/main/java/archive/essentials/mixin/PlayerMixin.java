@@ -14,4 +14,10 @@ abstract class PlayerMixin {
     private boolean essentials$jumpInput(net.minecraft.src.MovementInput input) {
         return essentials$jump.request((EntityPlayerSP)(Object)this) || input.jump;
     }
+    @Redirect(method="onLivingUpdate()V",at=@At(value="INVOKE",target="Lnet/minecraft/src/EntityPlayerSP;isUsingSpecialKey()Z",ordinal=0))
+    private boolean essentials$previous(EntityPlayerSP player){return false;}
+    @Redirect(method="onLivingUpdate()V",at=@At(value="INVOKE",target="Lnet/minecraft/src/EntityPlayerSP;isUsingSpecialKey()Z",ordinal=1))
+    private boolean essentials$start(EntityPlayerSP player){return archive.essentials.input.Keys.sprintRequest(player);}
+    @Redirect(method="onLivingUpdate()V",at=@At(value="INVOKE",target="Lnet/minecraft/src/EntityPlayerSP;isUsingSpecialKey()Z",ordinal=2))
+    private boolean essentials$stop(EntityPlayerSP player){return false;}
 }

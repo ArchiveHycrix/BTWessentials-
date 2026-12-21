@@ -1,65 +1,52 @@
-# Kiểm thử BTW Essentials 1.0.1
+# Báo cáo tương thích và kiểm thử 1.1.0
 
-Bản thử dùng Minecraft Java 1.6.4, Better Than Wolves CE 3.1.1, Fabric Loader 0.18.4 và Java 17 trên Linux x86-64. Lệnh Java gọi KnotClient trực tiếp, dùng gameDir riêng, cửa sổ 960×540, X11, Mesa llvmpipe, LWJGL 2.9.3 và OpenAL Soft ghi PCM stereo 44,1 kHz. Một addon tạm điều khiển các thao tác thử. JAR phát hành chỉ chứa BTW Essentials.
+## Môi trường
 
-SHA-256 của JAR đã chạy là `023e7d657087bdd684d49910098674a498877044f0963381e48188ad33b9e610`.
+Đã mở Minecraft 1.6.4 bằng lệnh Java gọi trực tiếp KnotClient. Bản phát hành BTW CE 3.1.1, Fabric Loader 0.18.4, Java 17, LWJGL 2, Linux x86-64, X11, Mesa llvmpipe và OpenAL Soft. Dùng gameDir và bản sao thế giới Survival riêng. Tắt truy cập HTTP/HTTPS trong JVM thử nghiệm. Các thao tác thử trong game dùng addon kiểm tra tạm, sự kiện chuột và bàn phím của cửa sổ thử. Gói phát hành không chứa addon kiểm tra tạm hay thế giới.
 
-Xem [các dòng kết quả đã lọc từ log thử nghiệm](runtime-checks.txt), [danh mục âm thanh](SOUNDS.md) và [phân tích lỗi render từ 1.0.0](TESTING-1.0.0.md).
+JAR thử nghiệm có SHA-256 `b70c1f27ed047aa731bf005d100d470b30687b02766b895f7e905979b491d022`. Xem [kết quả đã lọc](runtime-checks.txt) và [tài nguyên phát triển](RESOURCES.md).
 
-## Biên dịch và kiểm tra độc lập
+## Kiểm tra bằng Gradle
 
-- Gradle 8.6 hoàn thành clean build, regressionChecks và remapJar trên Java 17. Bản sao sạch dùng Wrapper trong project, tải lại bảy đầu vào đã khóa SHA-256. Nội dung của từng class và resource trong JAR build sạch khớp bản chạy trong game. Thứ tự đóng gói và thời điểm ghi các mục khác nhau, nên SHA-256 của cả JAR khi build lại có thể thay đổi.
-- Kiểm tra 101 mức sáng, giới hạn, độ đơn điệu, alpha, điểm đen, điểm trắng, cấu hình tùy chỉnh cũ, lưu và khôi phục tám công tắc cùng brightness. Kiểm tra danh mục, đường dẫn không hợp lệ, tệp ngắn, lỗi cùng kích thước, bảo toàn tệp tốt khi dữ liệu mới sai, sửa tệp và đọc kho objects.
-- `tools/verify_index.py` xác nhận cả 354 đường dẫn, SHA-1 và dung lượng từ metadata Mojang của 1.6.4. Kiểm tra cache sau tải bằng một phép tính SHA-1 độc lập cho từng tệp. Tổng dung lượng 4.239.803 byte.
-- Dùng CodecJOrbis của bản game giải mã riêng 354 tệp legacy và 34 tệp CE thành 42.078.162 byte PCM. Tất cả 388 tệp đều có dữ liệu âm thanh khác 0. Đây là kiểm tra codec. Phần dưới liệt kê phạm vi phát thử thực tế.
-- Muốn lặp lại kiểm tra codec, dùng JDK 17 và các thư viện Paulscode có sẵn của game. Mở PowerShell tại thư mục project, thay các đường dẫn ví dụ cho đúng máy. Cần một cache chứa đủ 354 tệp cho phép thử độc lập này.
+Đã biên dịch Java release 17, chạy regressionChecks và remap sang intermediary. Bộ thử trong src/test kiểm tra khôi phục cấu hình cũ, giá trị sai, phím, tên Unicode, giữ thuộc tính lạ, sao lưu và đọc lại. Bao gồm PNG Wide/Slim, alpha, lỗi CRC, sai kích thước, trùng tên, trùng nội dung và đường dẫn không hợp lệ. Có thử ghi chú UTF-8, xuống dòng, vùng chọn, giới hạn con trỏ, khôi phục tệp lỗi và tách hai thế giới với kho chung. Bộ thử cũ tiếp tục kiểm tra lightmap, cấu hình, danh mục âm thanh, cache và SHA-1.
 
-```powershell
-java -cp "D:\Game\libs\*" tools\CheckAudio.java "D:\Game\btw-essentials\legacy\sound" "D:\Game\mods\btw-release.jar"
-```
+## Thử trực tiếp trong game
 
-## Âm thanh trong client
-
-| Tình huống | Quan sát |
+| Hạng mục | Kết quả quan sát |
 | --- | --- |
-| Cài mới, assets và cache trống | Game mở được menu. Nền tải 354 tệp, đạt Legacy 354/354 và BTW 34/34. Tải lại danh sách và refresh tài nguyên đều tải thêm 0 tệp. |
-| Repair qua giao diện | Tắt tải tự động. Xóa idle1 của villager, đảo một byte trong say1 của cow. Game báo 352/354. Bấm Repair Missing Sounds, game tải đúng hai tệp, đạt 354/354. So sánh thời điểm ghi trên đĩa cho thấy 352 tệp khác giữ nguyên. |
-| Tài nguyên sẵn có | Dùng một bản Ogg hợp lệ có nội dung khác hash tại assets/sound/mob/pig/say1.ogg. Giữ ba biến thể trong nhóm pig.say khi bật, một biến thể gốc khi tắt. |
-| Offline đủ tệp | Chặn HTTP và HTTPS của JVM qua proxy cục bộ không lắng nghe. Bật tự động tải, phát thử với 354/354 và 34/34, tổng tải mới bằng 0. |
-| Offline thiếu một tệp | Bỏ mob/pig/step5.ogg rồi khởi động với kết nối bị từ chối. Giao diện báo Offline Mode, còn 353/354 và 34/34. Game tiếp tục phát các hiệu ứng còn lại và vào thế giới. |
-| Âm thanh trong thế giới | Trên luồng máy chủ tích hợp, tạo FarmerVillagerEntity bên cạnh người chơi và gọi playLivingSound. Client nhận đúng mob.villager.idle cùng vị trí. Thoát thế giới, quay lại menu và đóng game bình thường. |
-| Tắt, bật và nạp lại | Tắt khôi phục gỡ các mục thêm, giữ tiếng linh mục và tiếng heo sẵn có. Nạp lại cục bộ rồi refresh cả resource manager vẫn giữ đúng ba biến thể villager.idle. |
-| Mức âm và hướng | 26 lệnh phát trong SoundManager tạo nguồn OpenAL đang phát ở x=+2, mô hình suy giảm 2, gain 0,52 với âm lượng 0,8 × 0,65 và pitch 1,1. Bản ghi cài mới có đỉnh trị tuyệt đối kênh phải 15.995, trái 1. Đặt Sound về 0 không tạo nguồn mới. |
+| Nâng cấp | Mở bản thử với cấu hình 1.0.1. Giữ brightness 92%, Auto Jump bật, các khóa audio, tạo bản sao và thêm giá trị mới. |
+| Skin Manager | Nhập qua hàm xử lý PNG ngay trong game, thử ảnh Wide và Slim 64×64, tài nguyên CE, áp dụng, bỏ lựa chọn, khởi động lại offline. Quan sát góc thứ nhất, góc thứ ba, kho đồ, giáp ngực và vật phẩm cầm tay. Đã sửa lỗi tỉ lệ lớp áo khi mở preview trước khi chơi. Đã kiểm tra thêm chuyển PNG 64×32 sang Wide qua ImageBufferDownload của CE. |
+| BTW Notes | Phím N mở giao diện. Thử tạo, đổi tên, tự lưu trước khi đóng, Ctrl+A/C/X/V, tiêu đề và nội dung tiếng Việt, xuống dòng, chèn tọa độ, đổi Global/World, xác nhận và hủy xóa. Lỗi nhả Ctrl trong cùng khung hình với thao tác dán đã được sửa và kiểm tra lại. |
+| Zoom | Giữ và nhả C, xác nhận mức FOV qua renderer, điều chỉnh bằng cuộn và kiểm tra slot không đổi. Thử hệ số 6×, độ nhạy, làm mượt và trả FOV khi vào GUI hoặc cửa sổ mất tiêu điểm. |
+| HUD và F3 | Kiểm tra FPS và XYZ độc lập, F1, F3, tránh hiện HUD trùng, vị trí góc, nền, tỉ lệ, độ chính xác và GUI scale. Thu cửa sổ từ 960×540 xuống 700×490 bằng trình quản lý cửa sổ X11. Kiểm tra lại giao diện skin và ghi chú sau khi thu nhỏ. |
+| Controls | Phát hiện trùng phím Ctrl với Alternative Use, trùng giữa hai phím addon, bỏ gán, đặt lại, nhập trong GUI. Thử Hold và Toggle cho cả Sprint và Sneak. Mở GUI hủy trạng thái Sneak. |
+| Âm thanh | 38 kiểm tra qua client, gồm 26 nguồn OpenAL đang phát với âm lượng, cao độ và vị trí mong đợi. 354/354 legacy, 34/34 tài nguyên riêng của CE, tải mới 0 tệp. Kiểm tra tắt, bật, reload, refresh, tiếng dân làng từ máy chủ tích hợp và thoát thế giới. |
+| Hồi quy | 30 kiểm tra cho cấu hình, Auto Jump, trạng thái occlusion, dựng kính/nước, dọn display list, tọa độ âm và hướng trong F3, ánh sáng giờ 6000 và 18000, giữ nguyên ô tối. |
 
-Các lệnh phát có kiểm soát gồm giọng dân làng, giao dịch, bị thương, chết, đồng ý, hoạt động của linh mục, bò, heo, gà, cừu, zombie, skeleton, nhện, dịch chuyển Enderman, slime tấn công, Wither bắn, lừa, ghast, mực, phù thủy, đổi chiều của Enderman, bước chân trên đá, phá đá, cung, ngòi nổ và cánh rồng. Các bài thử này gọi đường phát của game với ID xác định. Riêng tiếng dân làng còn được kiểm tra từ entity trên máy chủ tích hợp.
+![HUD độc lập](hud.png)
 
-Trong quá trình phát triển đã sửa hai lỗi của bộ điều khiển thử nghiệm khi rời thế giới và truy cập kích thước GUI qua lớp chưa remap. Trong một lần thử offline thiếu tệp, máy chủ tích hợp chưa gửi sự kiện dân làng trước khi hết thời gian chờ. Đã chạy lại với tùy chọn tự tạm dừng khi cửa sổ mất tiêu điểm được tắt trong môi trường thử nghiệm. Môi trường thử nghiệm có cảnh báo về launcher profile, đọc ảnh và kết nối Realms. Các cảnh báo khởi động này không chặn bài thử.
+![Better F3](f3.png)
 
-## Hồi quy năm tính năng cũ
-
-So với source 1.0.0, chỉ ba tệp Java cũ được bổ sung tích hợp âm thanh, gồm Essentials, Settings và EnhancementsScreen. Các lớp mới tách riêng. Trên 1.0.1, bộ thử cũ chạy lại 30 kiểm tra trong game khi âm thanh đã sẵn sàng.
-
-- Cấu hình đã lưu được nạp lại. Auto Jump nhận đúng vật cản cao một block và chặn nhảy lặp. Kiểm tra đường bằng, trần thấp, slab, cầu thang, hàng rào, vực khi chạy, nước, thang, cưỡi, bay, sneak và nhảy tay.
-- Kiểm tra trạng thái khi di chuyển section, bỏ kết quả occlusion âm đã cũ và chấp nhận kết quả tiếp theo. Dựng lại display list cho kính và nước, sau đó dọn cả bốn pass khi section trống.
-- F3 trả đúng tọa độ block và chunk âm, hướng Bắc, trạng thái tắt và chế độ extended.
-- Đọc lại lightmap OpenGL ban ngày và ban đêm. 0% trùng bản gốc, ô sáng 0/0 được giữ nguyên ở 0%, 20% và 100%, còn vùng trung gian sáng đuốc tăng đúng thứ tự.
+![Kiểm tra ghi chú và tọa độ](notes.png)
 
 ## Thời gian khung hình
 
-Mỗi lượt làm nóng 100 khung rồi đo 200 khung trong cùng thế giới, giữ tính năng âm thanh bật. Đơn vị mili giây. Phép thử chỉ thay công tắc FPS Optimization.
+Dùng cùng phép đo 100 frame làm nóng rồi thu 200 frame mỗi lượt trên cùng thế giới. Phép thử đổi FPS Optimization, đơn vị mili giây.
 
 | Lượt | FPS Optimization | Trung vị | P95 |
 | --- | --- | ---: | ---: |
-| 1 | ON | 48.38 | 68.92 |
-| 2 | OFF | 58.75 | 87.52 |
-| 3 | OFF | 68.21 | 92.79 |
-| 4 | ON | 68.72 | 100.46 |
+| 1 | ON | 43,03 | 61,22 |
+| 2 | OFF | 57,45 | 78,78 |
+| 3 | OFF | 72,18 | 92,22 |
+| 4 | ON | 79,75 | 110,74 |
 
-Kết quả chịu ảnh hưởng của dựng hình bằng CPU và các tiến trình kiểm thử khác. Chưa có phép đo riêng chi phí âm thanh hoặc mức tăng FPS trên Pentium G4560 và RX 550.
+Dựng hình bằng CPU và có các bài thử khác cùng chạy. Số đo dao động, chưa đủ để kết luận mức tăng hoặc giảm FPS trên máy thật.
 
-## Giới hạn
+## Giới hạn đã biết
 
-- Chưa chạy trên Windows 11, loa vật lý, thiết bị AMD của người dùng, server nhiều người hoặc mọi tổ hợp resource pack. Đã đo tín hiệu số của OpenAL. Chưa nghe từng mob bằng tai hoặc quan sát mọi sự kiện xuất hiện tự nhiên trong lúc chơi.
-- Tài nguyên gốc của BTW được kiểm tra từ bản CE đang cài. Tải từ Mojang chỉ khôi phục phần vanilla. Nếu JAR CE hỏng, cần khôi phục bản CE hợp lệ. Tệp Ogg tùy chỉnh qua resource manager được kiểm tra tối đa 8 MiB mỗi tệp. Tệp trong cache riêng phải khớp SHA-1 của Mojang.
-- Các hiệu ứng chưa có dữ liệu có thể im lặng đến khi đăng ký xong. Lỗi mạng kéo dài có thể dừng lượt tải sớm. Dùng Repair khi có mạng lại. Nếu một tệp bị thay đổi giữa phiên, dùng Reload hoặc Repair để quét lại.
-- Đã thử lỗi trạng thái renderer có kiểm soát. Chưa tái hiện chính xác cảnh mất block trên máy người dùng, mọi tốc độ xoay góc nhìn hoặc mọi điều kiện địa hình của Auto Jump.
+- Chưa chạy trực tiếp trên Windows 11, Pentium G4560, RX 550, màn hình fullscreen, máy chủ nhiều người hoặc mọi tổ hợp addon. Cần Java desktop với AWT để mở hộp chọn tệp. Việc nhập PNG và hiển thị đã được thử trong game. Hộp thoại chọn tệp và mở Explorer trên Windows chưa được kiểm tra trực tiếp. Khi cần, dùng thư mục skins và Refresh Skin List.
+- CE có thể tiếp tục thử tải profile gốc và ghi cảnh báo skins.minecraft.net khi mất mạng. Skin cục bộ vẫn hoạt động. Bản thử không thay đổi đăng nhập hoặc gửi skin. Các hiệu ứng Ears mở rộng ngoài lớp quần áo tiêu chuẩn không áp dụng cho skin cục bộ.
+- Đã hiển thị và lưu được các cụm tiếng Việt thử nghiệm, gồm “Mỏ sắt” và “Đường về nhà”. Chưa kiểm tra UniKey/EVKey hay mọi tổ hợp Unicode. Minecraft 1.6.4 phụ thuộc bộ glyph của game và resource pack. Không dùng ký tự § trong nội dung để tránh mã định dạng.
+- Chưa xác minh toàn bộ trạng thái đói, chấn thương, sprint và mọi điều kiện môi trường thực tế. Cơ chế kiểm tra quyền chạy vẫn do CE xử lý. Các pack hoặc mod khác có thể đặt HUD ở cùng góc. Có thể chuyển góc hoặc giảm tỉ lệ.
+- Cache âm thanh đã có sẵn ở lần thử 1.1.0. Việc tải mới toàn bộ, sửa tệp thiếu và tệp hỏng đã được thử trên [1.0.1](TESTING-1.0.1.md). Kiểm tra mã nguồn xác nhận giữ lại cơ chế này.
+- Log thử có cảnh báo profile, Realms, ảnh biểu tượng môi trường và mức Java của Mixin cũ. Quá trình vào game và chạy bài thử vẫn hoàn thành. Mọi phép đo liên quan đến âm thanh dùng đầu ra số OpenAL.

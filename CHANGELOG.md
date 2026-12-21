@@ -1,3 +1,13 @@
+# 1.1.0 — Quality of Life Update
+
+- Thêm Skin Manager với lựa chọn Wide/Slim, xem trước xoay, nhập PNG, 18 mẫu sẵn có trong CE và tùy chọn khôi phục mặc định.
+- Thêm BTW Notes, phím N, ghi chú Global/World, tự lưu, phục hồi từ bản sao và chèn XYZ.
+- Thêm Zoom giữ C, cuộn thay đổi mức phóng và cài đặt độ nhạy.
+- Thêm Better F3, HUD FPS/XYZ độc lập, bốn vị trí và tỉ lệ chữ.
+- Thêm Controls, phát hiện phím trùng, Hold/Toggle cho Sprint và Sneak.
+- Chia giao diện cài đặt thành chín nhóm. Giữ ID, tự nâng cấp cấu hình và dùng lại cache âm thanh 1.0.1.
+- Giữ các tính năng dựng chunk, ánh sáng, thông tin tọa độ, Auto Jump, tối ưu hiệu năng và âm thanh đã có.
+
 # 1.0.1 — Legacy Sound Update
 
 - Khôi phục nhóm tiếng dân làng và các mob theo sự kiện trong Minecraft 1.6.4 cùng BTW CE 3.1.1. Giữ âm bổ sung của BTW và các bản thay thế hợp lệ.

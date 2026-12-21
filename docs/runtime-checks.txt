@@ -1,20 +1,62 @@
-BTW Essentials 1.0.1
-SHA-256  023e7d657087bdd684d49910098674a498877044f0963381e48188ad33b9e610
 
-Decoded legacy files: 354
-Decoded files including BTW: 388, PCM bytes: 42078162
+[live110/third]
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA PASS 1.0.1 config
+QA PASS shared Ctrl
+QA PASS offline persisted
+QA PASS native preset
+QA PASS wide
+QA PASS default
+QA PASS conflict
+QA PASS unbind
+QA PASS reset
+QA PASS independent XYZ
+QA PASS independent FPS
+QA PASS slim local skin
+QA PASS hud
+QA PASS hide HUD on F3
+QA PASS F1
+QA PASS hold zoom
+QA PASS wheel
+QA PASS release
+QA PASS N opens notes
+QA PASS copy text
+QA PASS cut text
+QA PASS paste
+QA PASS toggle sneak
+QA PASS reset sneak in UI
+QA PASS hold sneak
+QA PASS release sneak
+QA PASS toggle sprint
+QA SPRINT true restricted=false collision=false forward=1.0
+QA PASS zoom reset on GUI
+QA PASS typing isolation
+QA PASS resize
+QA PASS hold sprint
+QA HOLD restricted=false collision=false forward=1.0
+QA PASS release sprint
+QA FINISH
 
-[fresh]
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=0, missing=354, network permitted=true
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=354, added pool entries (including numbered keys)=660, unresolved=0 []
+[extra110/bonus]
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA PASS legacy 64x32 conversion
+QA PASS autosaved before close
+QA PASS renamed
+QA PASS selected offline 64x32
+QA PASS adjustable zoom
+QA PASS sensitivity and smoothing
+QA PASS focus loss
+QA PASS rebound debug shortcut
+QA PASS disabled zoom
+QA FINISH
+
+[snd110/soundtest]
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
 LAB PASS Audio settings page
-LAB READY Legacy: 354/354    BTW: 34/34 driver=paulscode.sound.libraries.LibraryLWJGLOpenAL
 LAB PASS old non-default config
 LAB PASS native priest loaded
 LAB PASS three villager idles
 LAB PASS four hit variants
-LAB soundVolume=1.0
 LAB PASS btw:entity.villager.priest_infuse live=true volume=0.52 pitch=1.1
 LAB PASS mob.villager.idle live=true volume=0.52 pitch=1.1
 LAB PASS mob.villager.haggle live=true volume=0.52 pitch=1.1
@@ -43,13 +85,9 @@ LAB PASS random.fuse live=true volume=0.52 pitch=1.1
 LAB PASS mob.enderdragon.wings live=true volume=0.52 pitch=1.1
 LAB PASS muted sound did not start
 LAB PASS disable detaches only addon
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=354, missing=0, network permitted=false
 INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
 LAB PASS local reload
 LAB PASS numbered events
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=354, missing=0, network permitted=true
 INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
 LAB PASS resource refresh retains three variants
 LAB server farmer.playLivingSound()
@@ -57,188 +95,8 @@ LAB client mob.villager.idle 128.5 71.0 240.625
 LAB PASS farmer.playLivingSound
 LAB PASS world unload
 LAB DONE 38
-PCM peak L 1 / R 15995
 
-[repair]
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-WARNING: Size/SHA-1 mismatch in cache: mob/cow/say1.ogg
-INFO: Validated locally=351, missing=2, network permitted=false
-INFO: Missing Sound Assets — Legacy: 352/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=654, unresolved=2 [mob/villager/idle1.ogg, mob/cow/say1.ogg]
-LAB PASS repair button triggered
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-WARNING: Size/SHA-1 mismatch in cache: mob/cow/say1.ogg
-INFO: Validated locally=351, missing=2, network permitted=true
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=2, added pool entries (including numbered keys)=658, unresolved=0 []
-LAB PASS Audio settings page
-LAB READY Legacy: 354/354    BTW: 34/34 driver=paulscode.sound.libraries.LibraryLWJGLOpenAL
-LAB PASS custom existing pig variant without duplicates
-LAB PASS old non-default config
-LAB PASS native priest loaded
-LAB PASS three villager idles
-LAB PASS four hit variants
-LAB soundVolume=1.0
-LAB PASS btw:entity.villager.priest_infuse live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.idle live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.haggle live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.hurt live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.death live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.yes live=true volume=0.52 pitch=1.1
-LAB PASS mob.cow.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.pig.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.chicken.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.sheep.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.zombie.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.skeleton.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.spider.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.endermen.portal live=true volume=0.52 pitch=1.1
-LAB PASS mob.slime.attack live=true volume=0.52 pitch=1.1
-LAB PASS mob.wither.shoot live=true volume=0.52 pitch=1.1
-LAB PASS mob.horse.donkey.idle live=true volume=0.52 pitch=1.1
-LAB PASS mob.ghast.affectionate scream live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.squid.idle live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.witch.idle live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.enderman.change_dimension live=true volume=0.52 pitch=1.1
-LAB PASS btw:block.stone.step live=true volume=0.52 pitch=1.1
-LAB PASS btw:block.stone.break live=true volume=0.52 pitch=1.1
-LAB PASS random.bow live=true volume=0.52 pitch=1.1
-LAB PASS random.fuse live=true volume=0.52 pitch=1.1
-LAB PASS mob.enderdragon.wings live=true volume=0.52 pitch=1.1
-LAB PASS muted sound did not start
-LAB PASS existing pig sound retained when off
-LAB PASS disable detaches only addon
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-INFO: Validated locally=353, missing=0, network permitted=false
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=0 []
-LAB PASS local reload
-LAB PASS numbered events
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-INFO: Validated locally=353, missing=0, network permitted=false
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=0 []
-LAB PASS resource refresh retains three variants
-LAB server farmer.playLivingSound()
-LAB client mob.villager.idle 128.5 71.0 240.625
-LAB PASS farmer.playLivingSound
-LAB PASS world unload
-LAB DONE 41
-PCM peak L 1 / R 15995
-
-[offline]
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-INFO: Validated locally=353, missing=0, network permitted=true
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=0 []
-LAB PASS Audio settings page
-LAB READY Legacy: 354/354    BTW: 34/34 driver=paulscode.sound.libraries.LibraryLWJGLOpenAL
-LAB PASS custom existing pig variant without duplicates
-LAB PASS old non-default config
-LAB PASS native priest loaded
-LAB PASS three villager idles
-LAB PASS four hit variants
-LAB soundVolume=1.0
-LAB PASS btw:entity.villager.priest_infuse live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.idle live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.haggle live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.hurt live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.death live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.yes live=true volume=0.52 pitch=1.1
-LAB PASS mob.cow.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.pig.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.chicken.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.sheep.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.zombie.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.skeleton.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.spider.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.endermen.portal live=true volume=0.52 pitch=1.1
-LAB PASS mob.slime.attack live=true volume=0.52 pitch=1.1
-LAB PASS mob.wither.shoot live=true volume=0.52 pitch=1.1
-LAB PASS mob.horse.donkey.idle live=true volume=0.52 pitch=1.1
-LAB PASS mob.ghast.affectionate scream live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.squid.idle live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.witch.idle live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.enderman.change_dimension live=true volume=0.52 pitch=1.1
-LAB PASS btw:block.stone.step live=true volume=0.52 pitch=1.1
-LAB PASS btw:block.stone.break live=true volume=0.52 pitch=1.1
-LAB PASS random.bow live=true volume=0.52 pitch=1.1
-LAB PASS random.fuse live=true volume=0.52 pitch=1.1
-LAB PASS mob.enderdragon.wings live=true volume=0.52 pitch=1.1
-LAB PASS muted sound did not start
-LAB PASS existing pig sound retained when off
-LAB PASS disable detaches only addon
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-INFO: Validated locally=353, missing=0, network permitted=false
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=0 []
-LAB PASS local reload
-LAB PASS numbered events
-INFO: Existing resources: Legacy: 1/354    BTW: 34/34. Checking 353 local fallbacks
-INFO: Validated locally=353, missing=0, network permitted=true
-INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=0 []
-LAB PASS resource refresh retains three variants
-LAB server farmer.playLivingSound()
-LAB client mob.villager.idle 128.5 71.0 240.625
-LAB PASS farmer.playLivingSound
-LAB PASS world unload
-LAB DONE 40
-PCM peak L 1 / R 17337
-
-[partial]
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=353, missing=1, network permitted=true
-WARNING: mob/pig/step5.ogg download failed: java.net.ConnectException: Connection refused
-INFO: Offline Mode — Legacy: 353/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=1 [mob/pig/step5.ogg]
-LAB PASS Audio settings page
-LAB OFFLINE Legacy: 353/354    BTW: 34/34 driver=paulscode.sound.libraries.LibraryLWJGLOpenAL
-LAB PASS old non-default config
-LAB PASS native priest loaded
-LAB PASS three villager idles
-LAB PASS four hit variants
-LAB soundVolume=1.0
-LAB PASS btw:entity.villager.priest_infuse live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.idle live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.haggle live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.hurt live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.death live=true volume=0.52 pitch=1.1
-LAB PASS mob.villager.yes live=true volume=0.52 pitch=1.1
-LAB PASS mob.cow.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.pig.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.chicken.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.sheep.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.zombie.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.skeleton.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.spider.say live=true volume=0.52 pitch=1.1
-LAB PASS mob.endermen.portal live=true volume=0.52 pitch=1.1
-LAB PASS mob.slime.attack live=true volume=0.52 pitch=1.1
-LAB PASS mob.wither.shoot live=true volume=0.52 pitch=1.1
-LAB PASS mob.horse.donkey.idle live=true volume=0.52 pitch=1.1
-LAB PASS mob.ghast.affectionate scream live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.squid.idle live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.witch.idle live=true volume=0.52 pitch=1.1
-LAB PASS btw:entity.enderman.change_dimension live=true volume=0.52 pitch=1.1
-LAB PASS btw:block.stone.step live=true volume=0.52 pitch=1.1
-LAB PASS btw:block.stone.break live=true volume=0.52 pitch=1.1
-LAB PASS random.bow live=true volume=0.52 pitch=1.1
-LAB PASS random.fuse live=true volume=0.52 pitch=1.1
-LAB PASS mob.enderdragon.wings live=true volume=0.52 pitch=1.1
-LAB PASS muted sound did not start
-LAB PASS disable detaches only addon
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=353, missing=1, network permitted=false
-INFO: Missing Sound Assets — Legacy: 353/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=1 [mob/pig/step5.ogg]
-LAB PASS local reload
-LAB PASS numbered events
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=353, missing=1, network permitted=true
-WARNING: mob/pig/step5.ogg download failed: java.net.ConnectException: Connection refused
-INFO: Offline Mode — Legacy: 353/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=658, unresolved=1 [mob/pig/step5.ogg]
-LAB PASS resource refresh retains three variants
-LAB server farmer.playLivingSound()
-LAB client mob.villager.idle 128.5 71.0 240.625
-LAB PASS farmer.playLivingSound
-LAB PASS world unload
-LAB DONE 38
-PCM peak L 1 / R 15995
-
-[compat]
-INFO: Existing resources: Legacy: 0/354    BTW: 34/34. Checking 354 local fallbacks
-INFO: Validated locally=354, missing=0, network permitted=true
+[regression110/old]
 INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
 ESSENTIALS_QA PASS config reloaded after restart
 ESSENTIALS_QA PASS flat ground
@@ -271,8 +129,8 @@ ESSENTIALS_QA PASS zero slider = original GPU map 18000
 ESSENTIALS_QA PASS zero-light texel identical 18000
 ESSENTIALS_QA PASS torch midtones change on GPU 18000
 ESSENTIALS_QA EXTRA COMPLETE
-ESSENTIALS_QA frame sample 0 true median 48.38 p95 68.92 ms
-ESSENTIALS_QA frame sample 1 false median 58.75 p95 87.52 ms
-ESSENTIALS_QA frame sample 2 false median 68.21 p95 92.79 ms
-ESSENTIALS_QA frame sample 3 true median 68.72 p95 100.46 ms
+ESSENTIALS_QA frame sample 0 true median 43.03 p95 61.22 ms
+ESSENTIALS_QA frame sample 1 false median 57.45 p95 78.78 ms
+ESSENTIALS_QA frame sample 2 false median 72.18 p95 92.22 ms
+ESSENTIALS_QA frame sample 3 true median 79.75 p95 110.74 ms
 ESSENTIALS_QA COMPLETE

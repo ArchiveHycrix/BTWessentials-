@@ -24,3 +24,10 @@ The sample build's Loom 1.4-SNAPSHOT plugin could not be resolved in the initial
 - The game reads the pinned subset in `src/main/resources/archive_essentials/legacy.tsv` to avoid repeated manifest downloads. Each line contains the path below sound/, SHA-1 and size in bytes. The download URL follows `https://resources.download.minecraft.net/<first two hash digits>/<full SHA-1>`.
 - Run `python tools/verify_index.py` to verify the pinned descriptors against the official metadata. The optional checker reads three JSON documents. The client requires no Python installation.
 - Code inspected in the remapped CE client includes SoundManager, SoundPool, SoundPoolURLConnection, DefaultResourcePack, api.util.SoundManager, entity classes and BTWEffectManager. The supplied Javadoc describes signatures. The runtime code determines the sound paths and identifiers.
+
+## 1.1.0 integration
+
+- The API examples use BTWAddon.initialize. Existing setup, client-only metadata, configuration and debug registration stay in place. The template wrapper and mappings are unchanged. The ASM license for the development remapper is in tools/licenses/ASM.txt.
+- Verified against PlayerModel documentation and the CE implementation of AbstractClientPlayer, RenderPlayer, ModelBiped, ItemRenderer, ImageBufferDownload, EarsBTWCE and LayerEars. The built-in textures are resource references under assets/btw/textures/entity/player, with a lower-case domain. The addon only supplies local textures for the active client player.
+- The CE branch in EntityPlayerSP.onLivingUpdate uses the alternative-use key as an edge for sprint. The addon substitutes the sprint request at those reads, leaving the individual survival checks in the game. MovementInputFromOptions still applies the native sneak slowdown.
+- DebugRegistry, DebugInfoSection and GuiIngame provide existing debug sections, page inputs, graphs and data providers. The addon replaces only the ordinary text layout when the enhanced view is selected. Zoom runs after the world's own FOV calculation. No camera preference is written back.
