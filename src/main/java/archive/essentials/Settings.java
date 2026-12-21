@@ -13,9 +13,7 @@ public final class Settings {
         JUMP("autoJump", "Auto Jump", false),
         FPS("optimization", "FPS Optimization", true),
         ENTITIES("entities", "Entity Rendering Optimization", true),
-        PARTICLES("particles", "Particle Optimization", true),
-        MOB_SOUNDS("mobSounds", "Mob Sound Restoration", true),
-        AUTO_DOWNLOAD("autoDownload", "Automatic Sound Download", true);
+        PARTICLES("particles", "Particle Optimization", true);
         final String key;
         public final String label;
         final boolean initial;
@@ -66,7 +64,7 @@ public final class Settings {
             Files.createDirectories(file.getParent());
             Path temp = Files.createTempFile(file.getParent(), "essentials", ".tmp");
             try {
-                try (var writer = Files.newBufferedWriter(temp)) { values.store(writer, "BTW Essentials 1.0.1"); }
+                try (var writer = Files.newBufferedWriter(temp)) { values.store(writer, "BTW Essentials 1.0.0"); }
                 try { Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); }
                 catch (AtomicMoveNotSupportedException ex) { Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING); }
             } finally { Files.deleteIfExists(temp); }

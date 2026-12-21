@@ -1,65 +1,57 @@
-# Kiểm thử BTW Essentials 1.0.1
+# Kiểm thử BTW Essentials 1.0.0
 
-Bản thử dùng Minecraft Java 1.6.4, Better Than Wolves CE 3.1.1, Fabric Loader 0.18.4 và Java 17 trên Linux x86-64. Lệnh Java gọi KnotClient trực tiếp, dùng gameDir riêng, cửa sổ 960×540, X11, Mesa llvmpipe, LWJGL 2.9.3 và OpenAL Soft ghi PCM stereo 44,1 kHz. Một addon tạm điều khiển các thao tác thử. JAR phát hành chỉ chứa BTW Essentials.
+## Bản đã kiểm tra
 
-SHA-256 của JAR đã chạy là `023e7d657087bdd684d49910098674a498877044f0963381e48188ad33b9e610`.
+Minecraft 1.6.4, BTW CE 3.1.1 bản phát hành chính thức, Loader 0.18.4, Java 17, Linux x86-64. Client chạy trực tiếp bằng KnotClient ở 960×540, dùng X11, LWJGL 2.9.3 và Mesa llvmpipe. Test dùng thế giới Survival riêng. Các lớp kiểm thử trong game được nạp bằng một addon tạm và không nằm trong JAR phát hành.
 
-Xem [các dòng kết quả đã lọc từ log thử nghiệm](runtime-checks.txt), [danh mục âm thanh](SOUNDS.md) và [phân tích lỗi render từ 1.0.0](TESTING-1.0.0.md).
+## Biên dịch
 
-## Biên dịch và kiểm tra độc lập
+- Giải nén và đọc cả hai project mẫu và Javadoc. Remap bản Minecraft 1.6.4 chính thức cùng BTW CE 3.1.1 intermediary bằng mappings 1.0.3. Kiểm tra bytecode và mã dịch ngược của các lớp được can thiệp.
+- Chạy Gradle Wrapper 8.6 từ bản sao project sạch, với cache dependency của project trống. Wrapper tải Gradle và project tải đủ bảy dependency, kiểm tra checksum, biên dịch với Java release 17, chạy regressionChecks và remap JAR thành công.
+- So sánh nội dung từng entry trong JAR build sạch với bản đã nạp trong game. Danh sách entry và nội dung tất cả class/resource trùng nhau.
+- Kiểm tra 101 mức sáng, giới hạn tăng mỗi kênh, tính đơn điệu, alpha, điểm đen, điểm trắng, ô tối tùy chỉnh của resource pack và mảng đầu vào. Kiểm tra lưu rồi đọc lại sáu công tắc, brightness, giới hạn 0–100 và reset.
 
-- Gradle 8.6 hoàn thành clean build, regressionChecks và remapJar trên Java 17. Bản sao sạch dùng Wrapper trong project, tải lại bảy đầu vào đã khóa SHA-256. Nội dung của từng class và resource trong JAR build sạch khớp bản chạy trong game. Thứ tự đóng gói và thời điểm ghi các mục khác nhau, nên SHA-256 của cả JAR khi build lại có thể thay đổi.
-- Kiểm tra 101 mức sáng, giới hạn, độ đơn điệu, alpha, điểm đen, điểm trắng, cấu hình tùy chỉnh cũ, lưu và khôi phục tám công tắc cùng brightness. Kiểm tra danh mục, đường dẫn không hợp lệ, tệp ngắn, lỗi cùng kích thước, bảo toàn tệp tốt khi dữ liệu mới sai, sửa tệp và đọc kho objects.
-- `tools/verify_index.py` xác nhận cả 354 đường dẫn, SHA-1 và dung lượng từ metadata Mojang của 1.6.4. Kiểm tra cache sau tải bằng một phép tính SHA-1 độc lập cho từng tệp. Tổng dung lượng 4.239.803 byte.
-- Dùng CodecJOrbis của bản game giải mã riêng 354 tệp legacy và 34 tệp CE thành 42.078.162 byte PCM. Tất cả 388 tệp đều có dữ liệu âm thanh khác 0. Đây là kiểm tra codec. Phần dưới liệt kê phạm vi phát thử thực tế.
-- Muốn lặp lại kiểm tra codec, dùng JDK 17 và các thư viện Paulscode có sẵn của game. Mở PowerShell tại thư mục project, thay các đường dẫn ví dụ cho đúng máy. Cần một cache chứa đủ 354 tệp cho phép thử độc lập này.
+## Kiểm tra trong game
 
-```powershell
-java -cp "D:\Game\libs\*" tools\CheckAudio.java "D:\Game\btw-essentials\legacy\sound" "D:\Game\mods\btw-release.jar"
-```
-
-## Âm thanh trong client
-
-| Tình huống | Quan sát |
+| Hạng mục | Kết quả quan sát |
 | --- | --- |
-| Cài mới, assets và cache trống | Game mở được menu. Nền tải 354 tệp, đạt Legacy 354/354 và BTW 34/34. Tải lại danh sách và refresh tài nguyên đều tải thêm 0 tệp. |
-| Repair qua giao diện | Tắt tải tự động. Xóa idle1 của villager, đảo một byte trong say1 của cow. Game báo 352/354. Bấm Repair Missing Sounds, game tải đúng hai tệp, đạt 354/354. So sánh thời điểm ghi trên đĩa cho thấy 352 tệp khác giữ nguyên. |
-| Tài nguyên sẵn có | Dùng một bản Ogg hợp lệ có nội dung khác hash tại assets/sound/mob/pig/say1.ogg. Giữ ba biến thể trong nhóm pig.say khi bật, một biến thể gốc khi tắt. |
-| Offline đủ tệp | Chặn HTTP và HTTPS của JVM qua proxy cục bộ không lắng nghe. Bật tự động tải, phát thử với 354/354 và 34/34, tổng tải mới bằng 0. |
-| Offline thiếu một tệp | Bỏ mob/pig/step5.ogg rồi khởi động với kết nối bị từ chối. Giao diện báo Offline Mode, còn 353/354 và 34/34. Game tiếp tục phát các hiệu ứng còn lại và vào thế giới. |
-| Âm thanh trong thế giới | Trên luồng máy chủ tích hợp, tạo FarmerVillagerEntity bên cạnh người chơi và gọi playLivingSound. Client nhận đúng mob.villager.idle cùng vị trí. Thoát thế giới, quay lại menu và đóng game bình thường. |
-| Tắt, bật và nạp lại | Tắt khôi phục gỡ các mục thêm, giữ tiếng linh mục và tiếng heo sẵn có. Nạp lại cục bộ rồi refresh cả resource manager vẫn giữ đúng ba biến thể villager.idle. |
-| Mức âm và hướng | 26 lệnh phát trong SoundManager tạo nguồn OpenAL đang phát ở x=+2, mô hình suy giảm 2, gain 0,52 với âm lượng 0,8 × 0,65 và pitch 1,1. Bản ghi cài mới có đỉnh trị tuyệt đối kênh phải 15.995, trái 1. Đặt Sound về 0 không tạo nguồn mới. |
+| Nạp addon | Loader nhận archive_essentials 1.0.0. BTW gọi initialize. Bảy client Mixin áp dụng vào đúng lớp của game. |
+| Giao diện và cấu hình | Mở Options → Client Enhancements từ menu chính, thấy bảy giá trị mặc định. Bật Auto Jump, thay đổi brightness, thoát bằng Done và khởi động lại. Addon đọc đúng hai giá trị đã lưu. Reset to Defaults từ trong thế giới rồi bấm Done đã ghi lại đủ bảy giá trị mặc định. |
+| Thế giới và F3 | Tạo Survival, vào thế giới, đi bộ qua biên chunk, nhảy, quay về menu và nạp lại. F3 hiện XYZ, Block, Chunk và Facing cùng với các mục gốc của BTW. Tại X = −16.25 và Z = −0.5, nhận đúng block X/Z = −17/−1, chunk X/Z = −2/−1 và hướng Bắc khi yaw = 180°. Tắt tùy chọn xóa đúng các dòng addon. Extended debug giữ một dòng Block bổ sung. |
+| Auto Jump | Dùng player, world và collision box của client đang chạy. Đúng tín hiệu nhảy khi gặp khối cao một block. Chặn yêu cầu trùng, đường bằng, trần thấp, slab dưới, mặt đi lên của cầu thang, hàng rào và đường chạy nước rút có vực. Kiểm tra sneak, đang bơi, đang cưỡi, đang trên thang, đang bay và input nhảy tay. |
+| Kết quả occlusion cũ | Tạo WorldRenderer trong ngữ cảnh OpenGL đang hoạt động, đặt trạng thái đang chờ query, chuyển sang vị trí mới rồi đưa hai kết quả âm liên tiếp qua cùng đường xử lý của addon. Section mới hiển thị ngay, bỏ kết quả cũ, chấp nhận kết quả hợp lệ kế tiếp. Đây là phép kiểm tra trạng thái có kiểm soát. |
+| Geometry trong suốt | Trong section trống của thế giới thử nghiệm, dựng display list cho kính, thay bằng nước và kiểm tra riêng pass trong suốt. Xóa nước và dựng lại khiến cả bốn pass chuyển về trống. |
+| Ánh sáng trong client | Đọc lại lightmap 16×16 từ OpenGL ở giờ thế giới 6000 và 18000. Mức 0% trùng toàn bộ lightmap gốc của CE. Ô light level 0/0 giữ nguyên ở 0%, 20%, 100%. Ô sáng đuốc có sky light bằng 0 tăng dần ở cả hai thời điểm. |
 
-Các lệnh phát có kiểm soát gồm giọng dân làng, giao dịch, bị thương, chết, đồng ý, hoạt động của linh mục, bò, heo, gà, cừu, zombie, skeleton, nhện, dịch chuyển Enderman, slime tấn công, Wither bắn, lừa, ghast, mực, phù thủy, đổi chiều của Enderman, bước chân trên đá, phá đá, cung, ngòi nổ và cánh rồng. Các bài thử này gọi đường phát của game với ID xác định. Riêng tiếng dân làng còn được kiểm tra từ entity trên máy chủ tích hợp.
+## Phân tích lỗi render
 
-Trong quá trình phát triển đã sửa hai lỗi của bộ điều khiển thử nghiệm khi rời thế giới và truy cập kích thước GUI qua lớp chưa remap. Trong một lần thử offline thiếu tệp, máy chủ tích hợp chưa gửi sự kiện dân làng trước khi hết thời gian chờ. Đã chạy lại với tùy chọn tự tạm dừng khi cửa sổ mất tiêu điểm được tắt trong môi trường thử nghiệm. Môi trường thử nghiệm có cảnh báo về launcher profile, đọc ảnh và kết nối Realms. Các cảnh báo khởi động này không chặn bài thử.
+Trong CE 3.1.1, WorldRenderer.setPosition tái sử dụng renderer và danh sách hiển thị. Nó bỏ geometry của vị trí cũ, đánh dấu section cần dựng lại nhưng vẫn giữ isVisible và trạng thái truy vấn OpenGL đang chờ. RenderGlobal.checkOcclusionQueryResult có thể áp dụng kết quả âm từ vị trí cũ vào vị trí mới. RenderGlobal.renderSortedRenderers còn đọc kết quả đã cache khi phần cứng hỗ trợ occlusion dù vòng tạo query đang bị tắt. Addon xử lý cả hai tình huống. Kết quả GPU đến muộn vẫn được thu hồi theo luồng gốc của game.
 
-## Hồi quy năm tính năng cũ
+Hàng đợi dựng chunk là một vấn đề riêng. Bản gốc gom rồi sắp xếp các mục gần và giới hạn việc chọn mục xa trong từng lượt. Khi bật FPS Optimization, addon chọn section đang chờ theo tầm nhìn và khoảng cách, mỗi tám lượt ưu tiên mục chờ lâu nhất đủ điều kiện. Sau một lần dựng, nó trả quyền cho EntityRenderer để vòng ngoài kiểm tra thời gian còn lại. Không có quét toàn thế giới mới, không tạo luồng GL và không thay đổi thuật toán vẽ glass/water.
 
-So với source 1.0.0, chỉ ba tệp Java cũ được bổ sung tích hợp âm thanh, gồm Essentials, Settings và EnhancementsScreen. Các lớp mới tách riêng. Trên 1.0.1, bộ thử cũ chạy lại 30 kiểm tra trong game khi âm thanh đã sẵn sàng.
+## So sánh thời gian khung hình
 
-- Cấu hình đã lưu được nạp lại. Auto Jump nhận đúng vật cản cao một block và chặn nhảy lặp. Kiểm tra đường bằng, trần thấp, slab, cầu thang, hàng rào, vực khi chạy, nước, thang, cưỡi, bay, sneak và nhảy tay.
-- Kiểm tra trạng thái khi di chuyển section, bỏ kết quả occlusion âm đã cũ và chấp nhận kết quả tiếp theo. Dựng lại display list cho kính và nước, sau đó dọn cả bốn pass khi section trống.
-- F3 trả đúng tọa độ block và chunk âm, hướng Bắc, trạng thái tắt và chế độ extended.
-- Đọc lại lightmap OpenGL ban ngày và ban đêm. 0% trùng bản gốc, ô sáng 0/0 được giữ nguyên ở 0%, 20% và 100%, còn vùng trung gian sáng đuốc tăng đúng thứ tự.
-
-## Thời gian khung hình
-
-Mỗi lượt làm nóng 100 khung rồi đo 200 khung trong cùng thế giới, giữ tính năng âm thanh bật. Đơn vị mili giây. Phép thử chỉ thay công tắc FPS Optimization.
+Đo thời gian giữa hai lần vào vòng lặp game khi đứng yên trong cùng một thế giới. Mỗi lượt có 100 frame làm nóng và 200 frame ghi nhận. Bật/tắt công tắc FPS Optimization, giữ Chunk Rendering Fix và các thiết lập còn lại. Đơn vị là mili giây, số thấp hơn tương ứng với thời gian ngắn hơn.
 
 | Lượt | FPS Optimization | Trung vị | P95 |
 | --- | --- | ---: | ---: |
-| 1 | ON | 48.38 | 68.92 |
-| 2 | OFF | 58.75 | 87.52 |
-| 3 | OFF | 68.21 | 92.79 |
-| 4 | ON | 68.72 | 100.46 |
+| 1 | ON | 57,84 | 76,78 |
+| 2 | OFF | 71,65 | 96,40 |
+| 3 | OFF | 83,24 | 108,62 |
+| 4 | ON | 87,59 | 100,45 |
 
-Kết quả chịu ảnh hưởng của dựng hình bằng CPU và các tiến trình kiểm thử khác. Chưa có phép đo riêng chi phí âm thanh hoặc mức tăng FPS trên Pentium G4560 và RX 550.
+Thời gian khung hình biến động theo lượt. Hai lần ON có kết quả khác nhau đáng kể. Phép đo software rendering này chưa chứng minh mức tăng FPS ổn định, và chưa đo được hiệu năng của Pentium G4560 + Radeon RX 550.
 
-## Giới hạn
+## Giới hạn còn lại
 
-- Chưa chạy trên Windows 11, loa vật lý, thiết bị AMD của người dùng, server nhiều người hoặc mọi tổ hợp resource pack. Đã đo tín hiệu số của OpenAL. Chưa nghe từng mob bằng tai hoặc quan sát mọi sự kiện xuất hiện tự nhiên trong lúc chơi.
-- Tài nguyên gốc của BTW được kiểm tra từ bản CE đang cài. Tải từ Mojang chỉ khôi phục phần vanilla. Nếu JAR CE hỏng, cần khôi phục bản CE hợp lệ. Tệp Ogg tùy chỉnh qua resource manager được kiểm tra tối đa 8 MiB mỗi tệp. Tệp trong cache riêng phải khớp SHA-1 của Mojang.
-- Các hiệu ứng chưa có dữ liệu có thể im lặng đến khi đăng ký xong. Lỗi mạng kéo dài có thể dừng lượt tải sớm. Dùng Repair khi có mạng lại. Nếu một tệp bị thay đổi giữa phiên, dùng Reload hoặc Repair để quét lại.
-- Đã thử lỗi trạng thái renderer có kiểm soát. Chưa tái hiện chính xác cảnh mất block trên máy người dùng, mọi tốc độ xoay góc nhìn hoặc mọi điều kiện địa hình của Auto Jump.
+- Chưa tái hiện chính cảnh block biến mất trên máy Windows của người dùng. Bản sửa xử lý lỗi trạng thái xác định được trong CE 3.1.1. Driver AMD, resource pack và các addon render khác có thể tạo triệu chứng tương tự.
+- Dữ liệu thể hiện đúng việc tạo và xóa display list cho kính/nước. Chưa so khớp ảnh theo pixel với mọi resource pack hoặc mọi góc camera. Một section quá phức tạp vẫn có thể mất hơn một frame để dựng.
+- Auto Jump dự đoán quãng đáp gần dựa trên hướng input và trạng thái chạy. Địa hình thay đổi sau khi rời đất hoặc người chơi đổi hướng giữa cú nhảy vẫn có thể gây ngã.
+- Chưa kiểm tra các máy chủ nhiều người, các bộ mod thay renderer và các phiên bản BTW khác. Nhóm kiểm tra ánh sáng trực tiếp trên GPU dùng lightmap Overworld ở giờ ngày/đêm. Các chiều khác và các pack có lightmap tùy biến chưa được khảo sát trực quan.
+- Không có kết quả đo trên Windows 11, RX 550 hoặc bản direct-launch cá nhân. Các test dùng lệnh Java trực tiếp trong môi trường thử nghiệm Linux.
+
+SHA-256 của JAR đã chạy kiểm thử
+
+```text
+ea81b880763ca44ab599b85965effbfb08fd1240caa3fcfa7e63f0ad484e08f6
+```
