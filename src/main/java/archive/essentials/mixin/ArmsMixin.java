@@ -53,4 +53,8 @@ abstract class ArmsMixin {
         }finally{essentials$restore();}
         ci.cancel();
     }
+    @Inject(method="renderSpecials(Lnet/minecraft/src/AbstractClientPlayer;F)V",at=@At("RETURN"))
+    private void essentials$cargo(AbstractClientPlayer p,float partial,CallbackInfo ci){
+        if(p==Minecraft.getMinecraft().thePlayer)archive.essentials.carry.HeldModel.draw(false);
+    }
 }

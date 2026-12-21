@@ -16,14 +16,14 @@ public final class AudioScreen extends GuiScreen {
         int center = width/2, top = height/2 - 74;
         buttonList.add(new GuiButton(0, center-119, top, 238, 20, label(MOB_SOUNDS)));
         buttonList.add(new GuiButton(1, center-119, top+24, 238, 20, label(AUTO_DOWNLOAD)));
-        repair = new GuiButton(2, center-153, top+103, 151, 20, "Repair Missing Sounds");
-        reload = new GuiButton(3, center+2, top+103, 151, 20, "Reload Restored Sounds");
+        repair = new GuiButton(2, center-153, top+103, 151, 20, archive.essentials.Text.tr("Repair Missing Sounds","Tải âm còn thiếu"));
+        reload = new GuiButton(3, center+2, top+103, 151, 20, archive.essentials.Text.tr("Reload Restored Sounds","Nạp lại âm thanh"));
         buttonList.add(repair);
         buttonList.add(reload);
-        buttonList.add(new GuiButton(4, center-100, top+132, "Done"));
+        buttonList.add(new GuiButton(4, center-100, top+132, archive.essentials.Text.tr("Done","Xong")));
     }
     private String label(Settings.Option option) {
-        return option.label + (settings.on(option) ? ": ON" : ": OFF");
+        return archive.essentials.Text.local(option.label) + ": " + archive.essentials.Text.local(settings.on(option) ? "ON" : "OFF");
     }
     @Override protected void actionPerformed(GuiButton button) {
         switch (button.id) {
@@ -45,14 +45,14 @@ public final class AudioScreen extends GuiScreen {
     @Override public void drawScreen(int x, int y, float partial) {
         drawDefaultBackground();
         int top = height/2 - 74;
-        drawCenteredString(fontRenderer, "BTW Essentials - Audio", width/2, top-22, 0xffffff);
-        drawCenteredString(fontRenderer, "Sound Asset Status", width/2, top+53, 0xaaaaaa);
+        drawCenteredString(fontRenderer, archive.essentials.Text.tr("BTW Essentials - Audio","BTW Essentials - Âm thanh"), width/2, top-22, 0xffffff);
+        drawCenteredString(fontRenderer, archive.essentials.Text.tr("Sound Asset Status","Trạng thái âm thanh"), width/2, top+53, 0xaaaaaa);
         int color = switch (MobAudio.phase()) {
             case READY -> 0x77ff77;
             case OFFLINE, MISSING, FAILED -> 0xffaa55;
             default -> 0xffffff;
         };
-        drawCenteredString(fontRenderer, MobAudio.phase().label, width/2, top+67, color);
+        drawCenteredString(fontRenderer, archive.essentials.Text.local(MobAudio.phase().label), width/2, top+67, color);
         if (settings.on(MOB_SOUNDS)) drawCenteredString(fontRenderer, MobAudio.summary(), width/2, top+81, 0xcccccc);
         repair.enabled = reload.enabled = settings.on(MOB_SOUNDS) && !MobAudio.busy();
         super.drawScreen(x, y, partial);

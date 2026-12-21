@@ -1,12 +1,12 @@
-BTW Essentials 1.1.0 — Quality of Life Update
+BTW Essentials 1.2.0 — The Clarity Update
 Copyright 2026 Hycrix Entertainment
 AI-assisted development by OpenAI ChatGPT (Astra)
 Original addon code is made available under the Mozilla Public License 2.0.
-Source distribution: BTW-Essentials-1.1.0-Source.zip, alongside the release JAR.
+Source distribution: BTW-Essentials-1.2.0-Source.zip, alongside the release JAR.
 
 Minecraft is a product of Mojang Studios. Better Than Wolves Community Edition,
 Fabric Loader, SpongePowered Mixin, LWJGL, Paulscode and Ears retain their own
-licenses. This standalone client addon uses the installed game's classes.
+licenses. This addon with an optional server component uses the installed game's classes.
 Game files, skins, sound recordings and game libraries are not distributed here.
 Mojang asset metadata identifies files to be fetched from the official CDN.
 
@@ -16,3 +16,10 @@ and tools/licenses/GRADLE-NOTICE.txt. https://github.com/gradle/gradle
 Tiny Remapper 0.8.6+local (community template binary) — LGPL 3.0.
 See tools/licenses/LGPL-3 and GPL-3. https://github.com/FabricMC/tiny-remapper
 Community starter files — see tools/TEMPLATE-LICENSE.txt.
+
+The Clarity Update uses the supplied Better Than Wolves Deluxe artwork.
+The panoramic extension and the mill cleanup were produced with OpenAI image tools.
+Runtime geometry, widgets and masks were prepared for this project. Verify artwork and
+trademark permissions before public distribution. No affiliation with Mojang is implied.
+Gaming32 Mod Loading Screen 1.0.5 (MIT) was inspected as a behavioral reference.
+No code, nested libraries or other files from that mod have been included.

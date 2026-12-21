@@ -37,7 +37,7 @@ public final class SkinScreen extends Page {
         apply=button(3,left,y+22,bw,"Apply Skin");
         button(4,left+bw+3,y+22,bw,"Reset to Default");
         button(5,left+2*bw+6,y+22,bw,"Refresh Skin List");
-        button(6,cx-80,height-28,160,"Done");
+        button(6,cx-80,height-28,160,archive.essentials.Text.tr("Done","Xong"));
         for(Object obj:buttonList){GuiButton b=(GuiButton)obj;if(fontRenderer.getStringWidth(b.displayString)>b.width-5)
             b.displayString=switch(b.id){case 2->"Open Folder";case 4->"Reset Default";case 5->"Refresh List";default->b.displayString;};}
         refresh(current.isEmpty()?"btw/steve":current);
@@ -50,7 +50,7 @@ public final class SkinScreen extends Page {
         }catch(Exception e){error(e);}
     }
     private void error(Exception ex){
-        message="§c"+(ex.getMessage()==null?"Unable to read skin":ex.getMessage());
+        message="§c"+(archive.essentials.Text.vi()?"Không đọc được skin. Kiểm tra PNG 64×64 hoặc 64×32.":ex.getMessage()==null?"Unable to read skin":ex.getMessage());
         Client.LOG.warning("Skin Manager: "+ex);
     }
     private void choose(String id,boolean useFolder){
@@ -61,7 +61,7 @@ public final class SkinScreen extends Page {
             var item=Skins.read(current,narrow);
             preview=Skins.preview(mc,item);selected=item;narrow=item.slim();
         }catch(Exception ex){error(ex);}
-        model.displayString="Model: "+(narrow?"Slim":"Wide");
+        model.displayString=archive.essentials.Text.tr("Model: ","Dáng: ")+(narrow?"Slim":"Wide");
         model.enabled=selected!=null&&selected.height()==64;
         apply.enabled=selected!=null;
     }
@@ -75,7 +75,7 @@ public final class SkinScreen extends Page {
                     dialog.setFile("*.png");dialog.setAlwaysOnTop(true);dialog.setVisible(true);
                     if(dialog.getFile()!=null)result=new File(dialog.getDirectory(),dialog.getFile());
                 }finally{dialog.dispose();}
-            }catch(Exception|LinkageError ex){notice="§cUse Open Skin Folder and Refresh.";Client.LOG.warning("File dialog: "+ex);}
+            }catch(Exception|LinkageError ex){notice=archive.essentials.Text.tr("§cUse Open Skin Folder and Refresh.","§cMở thư mục skin rồi làm mới.");Client.LOG.warning("File dialog: "+ex);}
             finally{choosing=false;}
         });
     }
@@ -87,7 +87,7 @@ public final class SkinScreen extends Page {
                 String id=Skins.files().importFile(file.toPath(),narrow);
                 if(!entries.contains(id))narrow=id.startsWith("slim/");
                 refresh(id);
-                if(selected!=null)message="§aImported. Press Apply Skin.";
+                if(selected!=null)message=archive.essentials.Text.tr("§aImported. Press Apply Skin.","§aĐã nhập. Bấm Áp dụng.");
             }catch(Exception ex){error(ex);}
         }
     }
@@ -102,8 +102,8 @@ public final class SkinScreen extends Page {
                     EventQueue.invokeLater(()->{try{Desktop.getDesktop().open(dir);}
                         catch(Exception ex){notice="Folder: btw-essentials/skins/"+dir.getName();}});
                 }
-                case 3 -> {Skins.apply(mc,selected,true);message="§aSkin applied locally.";}
-                case 4 -> {Skins.clear();narrow=false;refresh("btw/steve");message="§aUsing the original BTW skin.";}
+                case 3 -> {Skins.apply(mc,selected,true);message=archive.essentials.Text.tr("§aSkin applied locally.","§aĐã áp dụng skin trên máy.");}
+                case 4 -> {Skins.clear();narrow=false;refresh("btw/steve");message=archive.essentials.Text.tr("§aUsing the original BTW skin.","§aĐã dùng skin gốc của BTW.");}
                 case 5 -> refresh(current);
                 case 6 -> done();
             }
@@ -130,7 +130,7 @@ public final class SkinScreen extends Page {
     @Override public void onGuiClosed(){cfg.set(PREVIEW_ANGLE,angle);super.onGuiClosed();}
     @Override public void drawScreen(int x,int y,float t){
         drawDefaultBackground();title(6);
-        drawString(fontRenderer,"Local & BTW skins",left+3,20,0xaaaaaa);
+        drawString(fontRenderer,archive.essentials.Text.tr("Local & BTW skins","Skin trên máy và BTW"),left+3,20,0xaaaaaa);
         int end=height-93;
         drawRect(left,start-2,mid,end,0x88000000);
         for(int i=0;i<rows&&i+offset<entries.size();i++){
@@ -150,9 +150,9 @@ public final class SkinScreen extends Page {
             drawCenteredString(fontRenderer,fit(current, right-mid-12),center,22,0xffffff);
             float scale=Math.min((end-61)/33f,(right-mid-8)/21f);
             Layers.get(narrow).preview(mc,preview,center,36+(int)(8.5*scale),scale,angle);
-            drawCenteredString(fontRenderer,"64x"+selected.height()+"  |  Drag to rotate",center,end-12,0xcccccc);
+            drawCenteredString(fontRenderer,"64x"+selected.height()+archive.essentials.Text.tr("  |  Drag to rotate","  |  Kéo để xoay"),center,end-12,0xcccccc);
         }
-        drawCenteredString(fontRenderer,fit(choosing?"Selecting PNG...":message,width-10),cx,height-41,0xcccccc);
+        drawCenteredString(fontRenderer,fit(choosing?archive.essentials.Text.tr("Selecting PNG...","Đang chọn PNG..."):message,width-10),cx,height-41,0xcccccc);
         super.drawScreen(x,y,t);
     }
 }

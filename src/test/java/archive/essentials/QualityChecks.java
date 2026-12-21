@@ -33,7 +33,7 @@ final class QualityChecks {
             expect(prefs.brightness()==61 && prefs.on(Settings.Option.JUMP) && !prefs.on(Settings.Option.COORDS),"legacy settings");
             expect(!prefs.on(Settings.Option.MOB_SOUNDS) && !prefs.on(Settings.Option.AUTO_DOWNLOAD),"old audio choices");
             expect(prefs.get(SCALE)==100 && prefs.get(POSITION)==0 && prefs.get(SNEAK_KEY)==-1,"invalid new options");
-            expect(Files.exists(root.resolve("config.properties.pre110")),"migration backup");
+            expect(Files.exists(root.resolve("config.properties.pre120")),"migration backup");
             for(var o:Settings.Opt.values())prefs.set(o,o.max);
             prefs.skin="slim/Mẫu.png";prefs.save();
             Settings back=new Settings();back.load(cfg);

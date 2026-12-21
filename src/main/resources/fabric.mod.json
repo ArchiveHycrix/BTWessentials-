@@ -1,13 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "archive_essentials",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "BTW Essentials",
-  "description": "Quality of Life Update for Better Than Wolves CE 3.1.1",
-  "environment": "client",
+  "description": "The Clarity Update for Better Than Wolves CE 3.1.1",
+  "environment": "*",
   "entrypoints": {
     "btw:addon": [
       "archive.essentials.Essentials"
+    ],
+    "preLaunch": [
+      "archive.essentials.Startup"
     ]
   },
   "mixins": [

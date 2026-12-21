@@ -54,15 +54,15 @@ public final class NotesScreen extends Page {
         int a=split+5,room=r-a;
         button(4,a,height-27,room/4,"Save").enabled=index>=0;
         button(5,a+room/4+2,height-27,room*2/5,"Insert XYZ").enabled=index>=0 && mc.thePlayer!=null;
-        button(6,a+room*2/3,height-27,room/3,"Done");
+        button(6,a+room*2/3,height-27,room/3,archive.essentials.Text.tr("Done","Xong"));
     }
-    private void error(Exception e){status="§cNote I/O failed. Check folder.";Client.LOG.warning("Local notes: "+e);}
+    private void error(Exception e){status=archive.essentials.Text.tr("§cNote I/O failed. Check folder.","§cLỗi ghi chú. Kiểm tra thư mục.");Client.LOG.warning("Local notes: "+e);}
     private void load(){
         book=null;notes=new ArrayList<>();first=0;index=-1;
         try{
             book=new Notebook(Client.home.resolve("notes"),world?worldId:null);
             notes=book.list();select(notes.isEmpty()?-1:0);
-            if(book.recovered+book.unreadable>0)status="Recovered "+book.recovered+"  Skipped "+book.unreadable;
+            if(book.recovered+book.unreadable>0)status=archive.essentials.Text.tr("Recovered ","Khôi phục ")+book.recovered+archive.essentials.Text.tr("  Skipped ","  Bỏ qua ")+book.unreadable;
         }catch(Exception ex){book=null;select(-1);error(ex);}
     }
     private void select(int i){
@@ -72,14 +72,14 @@ public final class NotesScreen extends Page {
         if(i>=0)first=Math.max(0,Math.min(i,Math.max(first,i-listRows+1)));
         scrollList(0);buttons();
     }
-    private void changed(){dirty=true;saveTicks=24;status="Editing";}
+    private void changed(){dirty=true;saveTicks=24;status=archive.essentials.Text.tr("Editing","Đang sửa");}
     private boolean save(){
         if(index<0 || !dirty)return true;
         String title=titleField.getText().strip();
-        if(title.isBlank())title="Untitled";
+        if(title.isBlank())title=archive.essentials.Text.tr("Untitled","Chưa đặt tên");
         Note n=new Note(notes.get(index).id(),title,editor.text);
         try{
-            book.save(n);notes.set(index,n);dirty=false;status="§aSaved";return true;
+            book.save(n);notes.set(index,n);dirty=false;status=archive.essentials.Text.tr("§aSaved","§aĐã lưu");return true;
         }catch(Exception e){error(e);saveTicks=-1;return false;}
     }
     private void rename(){titleField.setFocused(true);titleField.setCursorPositionEnd();titleField.setSelectionPos(0);}
@@ -95,9 +95,9 @@ public final class NotesScreen extends Page {
         if(!save())return;
         switch(b.id){
             case 0 -> {world=!world;cfg.set(WORLD_NOTES,world?1:0);load();}
-            case 1 -> {notes.add(new Note(UUID.randomUUID(),"Note "+(notes.size()+1),""));select(notes.size()-1);changed();rename();}
+            case 1 -> {notes.add(new Note(UUID.randomUUID(),archive.essentials.Text.tr("Note ","Ghi chú ")+(notes.size()+1),""));select(notes.size()-1);changed();rename();}
             case 3 -> {confirm=true;titleField.setFocused(false);buttons();}
-            case 4 -> status=dirty?status:"§aSaved";
+            case 4 -> status=dirty?status:archive.essentials.Text.tr("§aSaved","§aĐã lưu");
             case 6 -> done();
             case 10 -> {
                 try{book.delete(notes.get(index).id());notes.remove(index);confirm=false;select(Math.min(index,notes.size()-1));}
@@ -220,13 +220,13 @@ public final class NotesScreen extends Page {
                 int py=area+(h-bar)*editor.scroll/(editor.lines.size()-rows);
                 drawRect(r-3,py,r-1,py+bar,0xff999999);
             }
-        }else drawString(fontRenderer,"Select New Note to begin.",split+12,area,0xcccccc);
-        String info=status.isEmpty()?"Ctrl+S   Save    |    Tab   Switch field":status;
+        }else drawString(fontRenderer,archive.essentials.Text.tr("Select New Note to begin.","Chọn Tạo ghi chú để bắt đầu."),split+12,area,0xcccccc);
+        String info=status.isEmpty()?archive.essentials.Text.tr("Ctrl+S   Save    |    Tab   Switch field","Ctrl+S   Lưu    |    Tab   Đổi ô"):status;
         drawString(fontRenderer,fit(info,r-split-9),split+6,height-44,0xbbbbbb);
         if(confirm){
             drawRect(0,0,width,height,0x99000000);
             drawRect(cx-126,height/2-37,cx+126,height/2+33,0xff262626);
-            drawCenteredString(fontRenderer,"Delete this note?",cx,height/2-28,0xffaaaa);
+            drawCenteredString(fontRenderer,archive.essentials.Text.tr("Delete this note?","Xóa ghi chú này?"),cx,height/2-28,0xffaaaa);
             drawCenteredString(fontRenderer,fit(notes.get(index).title(),230),cx,height/2-14,0xffffff);
         }
         super.drawScreen(x,y,t);

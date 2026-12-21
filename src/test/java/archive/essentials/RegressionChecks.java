@@ -11,6 +11,7 @@ public final class RegressionChecks {
     public static void main(String[] args) throws Exception {
         archive.essentials.audio.AudioChecks.run();
         QualityChecks.run();
+        ClarityChecks.run();
         var curve = new Brightness();
         int[] colors = new int[256];
         for (int i = 0; i < 256; i++) colors[i] = 0xff000000 | i << 16 | i << 8 | i;
@@ -51,7 +52,7 @@ public final class RegressionChecks {
             check(settings.brightness()==93 && settings.on(Settings.Option.JUMP) &&
                 !settings.on(Settings.Option.COORDS) && !settings.on(Settings.Option.PARTICLES), "1.0.0 preferences");
             check(settings.on(Settings.Option.MOB_SOUNDS) && settings.on(Settings.Option.AUTO_DOWNLOAD), "new audio defaults");
-        } finally { Files.deleteIfExists(file.resolveSibling("prefs.properties.pre110")); Files.deleteIfExists(file); Files.deleteIfExists(dir); }
+        } finally { Files.deleteIfExists(file.resolveSibling("prefs.properties.pre120")); Files.deleteIfExists(file); Files.deleteIfExists(dir); }
         System.out.println("Passed brightness and configuration regressions.");
     }
 }

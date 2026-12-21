@@ -16,7 +16,7 @@ abstract class OptionsMixin extends GuiScreen {
             if (done.id != 200) continue;
             done.width = 150;
             done.xPosition = width / 2 + 2;
-            essentials$open = new GuiButton(7401, width/2-152, done.yPosition, 150, 20, "Client Enhancements...");
+            essentials$open = new GuiButton(7401, width/2-152, done.yPosition, 150, 20, archive.essentials.Text.tr("Client Enhancements...","Tiện ích máy khách..."));
             break;
         }
         if (essentials$open != null) buttonList.add(essentials$open);

@@ -19,9 +19,17 @@
     "ZoomMixin",
     "OverlayMixin",
     "SkinMixin",
-    "ArmsMixin"
+    "ArmsMixin",
+    "AddonMixin","PacketMixin",
+    "TitleMixin",
+    "CarryRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "mixins": [
+    "ServerMixin",
+    "FurnaceAccess",
+    "CropAccess","ChunkAccess"
+  ]
 }

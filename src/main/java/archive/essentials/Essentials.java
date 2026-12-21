@@ -8,12 +8,12 @@ import net.minecraft.src.ResourceLocation;
 
 public final class Essentials extends BTWAddon {
     @Override public void initialize() {
+        // CE defaults both flags to true and builds an overlong channel from our ID.
+        // This optional addon negotiates its own versioned channel, BTE|Clarity1.
+        isRequiredClientAndServer=false;
+        shouldVersionCheck=false;
         Settings.CLIENT.load(FabricLoader.getInstance().getConfigDir().resolve("archive-essentials.properties"));
-        archive.essentials.audio.MobAudio.initialize(FabricLoader.getInstance().getGameDir());
-        Client.setup(FabricLoader.getInstance().getGameDir());
-        var section = DebugRegistryUtils.registerSection(
-            new ResourceLocation("archive_essentials", "position"), DebugRegistryUtils.Side.LEFT);
-        section.addEntry(Coordinates::lines);
-        AddonHandler.logMessage("BTW Essentials 1.1.0 (Archive.Essentials) initialized");
+        if(FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.CLIENT) Client.install();
+        AddonHandler.logMessage("BTW Essentials 1.2.0 (Archive.Essentials) initialized");
     }
 }

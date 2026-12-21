@@ -14,10 +14,10 @@ abstract class Page extends GuiScreen {
         if(!logged){Client.LOG.fine("Opening "+title);logged=true;}
     }
     protected GuiButton button(int id,int x,int y,int w,String text){
-        GuiButton b=new GuiButton(id,x,y,w,20,text);buttonList.add(b);return b;
+        GuiButton b=new GuiButton(id,x,y,w,20,Text.local(text));buttonList.add(b);return b;
     }
     protected void done(){mc.displayGuiScreen(parent);}
-    protected void title(int y){drawCenteredString(fontRenderer,title,cx,y,0xffffff);}
+    protected void title(int y){drawCenteredString(fontRenderer,Text.local(title),cx,y,0xffffff);}
     protected String fit(String str,int width){return fontRenderer.getStringWidth(str)<=width?str:fontRenderer.trimStringToWidth(str,Math.max(1,width-10))+"...";}
     @Override protected void keyTyped(char c,int key){if(key==1)done();}
     @Override public void onGuiClosed(){cfg.save();}

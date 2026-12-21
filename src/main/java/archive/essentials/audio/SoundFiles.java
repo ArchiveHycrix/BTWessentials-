@@ -50,7 +50,7 @@ public final class SoundFiles {
         connection.setReadTimeout(12000);
         connection.setInstanceFollowRedirects(false);
         connection.setUseCaches(false);
-        connection.setRequestProperty("User-Agent", "BTW-Essentials/1.1.0 (Minecraft 1.6.4)");
+        connection.setRequestProperty("User-Agent", "BTW-Essentials/1.2.0 (Minecraft 1.6.4)");
         try {
             int code = connection.getResponseCode();
             if (code != 200) throw new IOException("HTTP " + code);

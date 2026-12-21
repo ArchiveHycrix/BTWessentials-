@@ -47,6 +47,9 @@ public final class Layers extends ModelBiped {
         glPopAttrib();
     }
     public void preview(Minecraft mc,ResourceLocation texture,int x,int y,float scale,int angle){
+        pose(mc,texture,x,y,scale,angle,0,0,0);
+    }
+    public void pose(Minecraft mc,ResourceLocation texture,int x,int y,float scale,float angle,float look,float tilt,float breath){
         glPushAttrib(GL_ALL_ATTRIB_BITS);
         glPushMatrix();
         try{
@@ -56,7 +59,9 @@ public final class Layers extends ModelBiped {
             glEnable(GL_DEPTH_TEST); glDepthMask(true);glDisable(GL_CULL_FACE);
             glDisable(GL_LIGHTING);glColor4f(1,1,1,1);
             glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
-            bipedRightArm.rotateAngleZ=.07f;bipedLeftArm.rotateAngleZ=-.07f;
+            bipedHead.rotateAngleY=bipedHeadwear.rotateAngleY=look;bipedHead.rotateAngleX=bipedHeadwear.rotateAngleX=tilt;
+            bipedRightArm.rotateAngleZ=.07f+breath*.024f;bipedLeftArm.rotateAngleZ=-bipedRightArm.rotateAngleZ;
+            bipedRightArm.rotateAngleX=.04f*breath;bipedLeftArm.rotateAngleX=-.04f*breath;
             bipedHead.render(.0625f);bipedBody.render(.0625f);bipedRightArm.render(.0625f);bipedLeftArm.render(.0625f);
             bipedLeftLeg.render(.0625f);bipedRightLeg.render(.0625f);bipedHeadwear.render(.0625f);wear(this,.0625f,false,0);
         }finally{glPopMatrix();glPopAttrib();}

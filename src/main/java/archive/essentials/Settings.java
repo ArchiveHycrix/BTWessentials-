@@ -29,6 +29,14 @@ public final class Settings {
     private static final Logger LOG = Logger.getLogger("BTW Essentials");
     private final EnumSet<Option> enabled = EnumSet.noneOf(Option.class);
     public enum Opt {
+        DELUXE(1), MODEL(1), TRACKING(1), IDLE(1), PANEL(1), BLUR(1), CAP(60,30,120),
+        SCENE(0,0,2), QUALITY(1,0,2), MOTION(1), PARALLAX(1), CLOUDS(1), WATER(1), REFLECTIONS(1),
+        WINDMILL(1), WHEEL_MILL(1), FALLS(1), TREES(1), SMOKE(1), LIGHTS(1), FIREFLIES(1),
+        INFO(1), ICONS(1), SOURCE(1), PROGRESS(1), HEALTH(1), PROCESS(1), CROPS(1), MACHINES(1),
+        ADVANCED(0), EXPAND(1), INFO_POS(0,0,2), INFO_SCALE(100,60,150), OPACITY(90,35,100),
+        INFO_KEY(35,0,255), CARRY_KEY(0,0,255), RETURN_KEY(0,0,255),
+        CARRY(1), CHESTS(1), BENCHES(1), FURNACES(0), SPEED(65,30,100),
+        LOADING(1), BAR(1), ACTIVITY(1), COUNTS(1), PERCENT(1),
         ZOOM(1), STRENGTH(4,2,12), WHEEL(1), SMOOTH(0), SENSITIVITY(35,5,100),
         SPRINT_TOGGLE(0), SNEAK_TOGGLE(0), STATUS(0),
         FPS(1), XYZ(1), SHADOW(1), BACKGROUND(0), SCALE(100,50,200), POSITION(0,0,3), PRECISION(0,0,3),
@@ -81,13 +89,14 @@ public final class Settings {
             }
             try { brightness(Integer.parseInt(values.getProperty("brightness", "20"))); }
             catch(NumberFormatException ignored) { brightness(20); }
-            if (!"1.1.0".equals(values.getProperty("schema"))) {
-                LOG.info("Migrating existing settings to 1.1.0");
-                Path backup=path.resolveSibling(path.getFileName()+".pre110");
+            if (!"1.2.0".equals(values.getProperty("schema"))) {
+                LOG.info("Migrating existing settings to 1.2.0");
+                Path backup=path.resolveSibling(path.getFileName()+".pre120");
                 if(!Files.exists(backup)) Files.copy(path,backup);
                 save();
             }
         } catch (IOException | IllegalArgumentException ex) {
+            file=null; // Keep the unreadable original until repaired.
             LOG.log(Level.WARNING, "Cannot read all settings from " + path, ex);
         }
     }
@@ -95,7 +104,7 @@ public final class Settings {
         if (file == null) return;
         Properties values = new Properties();
         values.putAll(retained);
-        values.setProperty("schema","1.1.0");
+        values.setProperty("schema","1.2.0");
         values.setProperty("skin",skin);
         for(Opt k:Opt.values()) values.setProperty(k.name(),""+get(k));
         for (Option option : Option.values()) values.setProperty(option.key, Boolean.toString(on(option)));
@@ -104,7 +113,7 @@ public final class Settings {
             Files.createDirectories(file.getParent());
             Path temp = Files.createTempFile(file.getParent(), "essentials", ".tmp");
             try {
-                try (var writer = Files.newBufferedWriter(temp)) { values.store(writer, "BTW Essentials 1.1.0"); }
+                try (var writer = Files.newBufferedWriter(temp)) { values.store(writer, "BTW Essentials 1.2.0"); }
                 try { Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); }
                 catch (AtomicMoveNotSupportedException ex) { Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING); }
             } finally { Files.deleteIfExists(temp); }

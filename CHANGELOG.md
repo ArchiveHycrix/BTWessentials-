@@ -1,3 +1,16 @@
+# 1.2.0 — The Clarity Update
+
+21/12/2026 · Bản ứng viên cho Minecraft 1.6.4 và BTW CE 3.1.1
+
+- Thêm menu Deluxe, nhân vật 3D trước khi vào thế giới, nút Chọn skin, tìm kiếm Mods và lối tắt đến cấu hình. Giữ trang chọn thế giới, chơi mạng và Options của game.
+- Thêm nền động có 11 nhóm hiệu ứng, nền tĩnh và panorama sáu mặt. Có ba mức chất lượng, điều chỉnh từng hiệu ứng, trần FPS riêng và chế độ quay về menu CE.
+- Thêm cửa sổ tải từ preLaunch với nền xưởng, năm cỡ biểu tượng và số đếm theo giai đoạn. Tự nhường quyền hiển thị khi đã cài Gaming32 Mod Loading Screen.
+- Thêm HUD mục tiêu, phím H, giữ Sneak xem chi tiết, trạng thái lửa trại, lò, gạch, máy, cây trồng, sức khỏe và ô chứa khi có quyền.
+- Thêm Carry On với xác minh phía máy chủ, NBT, phím hoàn trả, giới hạn tốc độ, nhật ký theo người chơi và chặn giao dịch không rõ trạng thái. Cho phép rương đơn và bàn chế tạo theo mặc định. Lò nguội cần bật riêng.
+- Thêm năm trang Client Enhancements, nhãn tiếng Anh và tiếng Việt, sao lưu `.pre120`, kiểm tra giá trị và bảo toàn khóa cấu hình lạ. Giữ dữ liệu 1.1.0.
+- Mở rộng cùng JAR cho máy chủ tùy chọn. Dùng kênh `BTE|Clarity1` hợp giới hạn tên kênh 1.6.4. Giữ ID `archive_essentials`, prefix `Archive.Essentials` và các hệ thống âm thanh, Skin Manager, Notes, Zoom, F3, FPS/XYZ và di chuyển.
+- Bổ sung kiểm thử hồi quy ảnh, cấu hình, thử kích thước menu và bằng chứng chạy game. Xem TEST_REPORT.md trước khi dùng trên thế giới chính.
+
 # 1.1.0 — Quality of Life Update
 
 - Thêm Skin Manager với lựa chọn Wide/Slim, xem trước xoay, nhập PNG, 18 mẫu sẵn có trong CE và tùy chọn khôi phục mặc định.

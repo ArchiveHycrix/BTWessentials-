@@ -1,0 +1,97 @@
+package archive.essentials;
+import net.minecraft.src.Minecraft;
+public final class Text {
+    public static boolean vi(){
+        Minecraft m=Minecraft.getMinecraft();
+        return m!=null&&m.gameSettings!=null&&m.gameSettings.language!=null&&m.gameSettings.language.startsWith("vi");
+    }
+    public static String tr(String english,String vietnamese){return vi()?vietnamese:english;}
+    public static String local(String label){
+        if(!vi())return label;
+        return switch(label){
+            case "Graphics"->"Đồ họa";
+            case "Performance"->"Hiệu năng";
+            case "Gameplay"->"Lối chơi";
+            case "Audio"->"Âm thanh";
+            case "Skin Manager"->"Quản lý skin";
+            case "Controls"->"Điều khiển";
+            case "HUD Settings"->"Hiển thị HUD";
+            case "Debug Settings"->"Gỡ lỗi";
+            case "Main Menu"->"Menu chính";
+            case "Animated Background"->"Nền chuyển động";
+            case "Information HUD"->"Bảng thông tin";
+            case "Carry On"->"Vận chuyển";
+            case "Loading Screen"->"Màn hình tải";
+            case "Done"->"Xong";
+            case "Reset"->"Đặt lại";
+            case "Reset All"->"Đặt lại tất cả";
+            case "Reset to Defaults"->"Về mặc định";
+            case "Brightness"->"Độ sáng";
+            case "Import Skin"->"Nhập skin";
+            case "Open Skin Folder"->"Mở thư mục";
+            case "Apply Skin"->"Áp dụng";
+            case "Reset to Default"->"Khôi phục";
+            case "Refresh Skin List"->"Làm mới";
+            case "Global"->"Chung";
+            case "World"->"Thế giới";
+            case "New Note"->"Tạo ghi chú";
+            case "Save"->"Lưu";
+            case "Rename"->"Đổi tên";
+            case "Delete"->"Xóa";
+            case "Cancel"->"Hủy";
+            case "Insert XYZ"->"Chèn XYZ";
+            case "Movement Status"->"Trạng thái";
+            case "Toggle"->"Bật/tắt";
+            case "Hold"->"Giữ";
+            case "ON"->"Bật";
+            case "OFF"->"Tắt";
+            case "Sprint"->"Chạy";
+            case "Sneak"->"Cúi";
+            case "Info HUD"->"Thông tin";
+            case "Carry (Sneak)"->"Nhấc (khi cúi)";
+            case "Return cargo"->"Hoàn trả";
+            case "Zoom"->"Phóng to";
+            case "Zoom Strength"->"Mức phóng";
+            case "Zoom Sensitivity"->"Độ nhạy";
+            case "Wheel Zoom"->"Cuộn để phóng";
+            case "Smooth Camera"->"Máy quay mượt";
+            case "Auto Jump"->"Tự nhảy";
+            case "Chunk Rendering Fix"->"Sửa hiển thị vùng";
+            case "FPS Optimization"->"Tối ưu FPS";
+            case "Optimize Entities"->"Tối ưu thực thể";
+            case "Optimize Particles"->"Tối ưu hạt";
+            case "Show FPS"->"Hiện FPS";
+            case "Show XYZ"->"Hiện XYZ";
+            case "Text Shadow"->"Bóng chữ";
+            case "Background"->"Nền";
+            case "HUD Scale"->"Tỉ lệ HUD";
+            case "Position"->"Vị trí";
+            case "Top Left"->"Trên trái";
+            case "Top Right"->"Trên phải";
+            case "Bottom Left"->"Dưới trái";
+            case "Bottom Right"->"Dưới phải";
+            case "XYZ Precision"->"Số lẻ XYZ";
+            case "Restore XYZ"->"Bật XYZ";
+            case "FPS / Frame Time"->"FPS / khung hình";
+            case "JVM Memory"->"Bộ nhớ JVM";
+            case "Renderer"->"Kết xuất";
+            case "World Info"->"Thế giới";
+            case "Versions"->"Phiên bản";
+            case "Mob Sound Restoration"->"Âm thanh sinh vật cũ";
+            case "Automatic Sound Download"->"Tự tải âm thanh";
+            case "Restoration OFF"->"Khôi phục đã tắt";
+            case "Checking Sound Assets..."->"Đang kiểm tra âm thanh...";
+            case "Downloading Sound Assets..."->"Đang tải âm thanh...";
+            case "Registering Sounds..."->"Đang nạp âm thanh...";
+            case "Sound Assets Ready"->"Âm thanh sẵn sàng";
+            case "Missing Sound Assets"->"Thiếu tệp âm thanh";
+            case "Offline Mode"->"Ngoại tuyến";
+            case "Download Failed"->"Tải thất bại";
+            case "Change keys in Controls."->"Đổi phím trong mục Điều khiển.";
+            case "FPS Optimization prioritizes visible chunks."->"Tối ưu FPS ưu tiên vùng nhìn thấy.";
+            case "Use 1 and 2 to turn debug pages."->"Bấm 1 hoặc 2 để chuyển trang.";
+            case "Shift + click to decrease a value."->"Giữ Shift và nhấp để giảm.";
+            default->label;
+        };
+    }
+}

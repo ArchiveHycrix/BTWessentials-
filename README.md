@@ -1,16 +1,52 @@
-# BTW Essentials 1.1.0 — Quality of Life Update
+# BTW Essentials 1.2.0 — The Clarity Update
 
-Hycrix Entertainment · Minecraft Java 1.6.4 · Better Than Wolves Community Edition 3.1.1 · Client
+Hycrix Entertainment · Hỗ trợ phát triển bởi OpenAI ChatGPT (Astra) · 21/12/2026
 
-## Cập nhật trên Windows
+Bản thử nghiệm phát hành cho Minecraft Java 1.6.4, Better Than Wolves Community Edition 3.1.1, Legacy Fabric với Fabric Loader từ 0.18.0 và Java 17–21. Đã chạy với Loader 0.18.4 và Java 17. Phần giao diện chạy trên máy khách. Máy chủ có thể cài cùng JAR để cung cấp thêm thông tin và quản lý Carry On.
 
-1. Xác định thư mục game từ đối số `--gameDir` của lệnh đang dùng. Bạn cũng có thể vào **Options → Resource Packs → Open resource pack folder** rồi lên một cấp. Kiểm tra thư mục này có `options.txt` và `saves`.
-2. Đóng game. Di chuyển JAR 1.0.1 hoặc 1.0.0 ra ngoài `mods`. Giữ thư mục `btw-essentials` và file `config/archive-essentials.properties`.
-3. Đặt **BTW-Essentials-1.1.0.jar** vào `<gameDir>/mods/`. Giữ đúng một JAR BTW Essentials. Dùng lại shortcut hoặc lệnh Java đang chạy BTW. Không cần cài thêm launcher hoặc mod phía máy chủ.
-4. Mở **Options → Client Enhancements...** để vào trang BTW Essentials. Nếu thiếu nút, tìm `archive_essentials` trong log. Kiểm tra đúng gameDir, Java 17–21, Fabric Loader ≥0.18.0 và đúng bản CE.
-5. Lần nâng cấp đầu tiên tạo `config/archive-essentials.properties.pre110` nếu đã có cấu hình cũ và thư mục ghi được. Các giá trị cũ được giữ lại. Khi cần quay về 1.0.1, đóng game, đổi lại JAR và dùng bản sao cấu hình nếu muốn.
+![Menu thực tế](docs/clarity/title-vi.png)
 
-![Các nhóm cài đặt](docs/settings.png)
+## Cập nhật trên Windows 11
+
+1. Xác định thư mục game từ `--gameDir` của lệnh đang dùng hoặc mở thư mục gói tài nguyên trong Options rồi lên một cấp. Kiểm tra đúng thư mục chứa `options.txt`, `mods` và `saves`.
+2. Thoát game và dừng máy chủ nếu có. Sao lưu thế giới, `config/archive-essentials.properties` và `btw-essentials/`. Chuyển JAR Essentials cũ ra ngoài mods. Giữ nguyên các tệp của Minecraft, Loader và BTW CE.
+3. Đặt duy nhất `BTW-Essentials-1.2.0.jar` vào `<gameDir>/mods/`. Dùng lệnh Java hoặc tệp BAT đang chạy được CE 3.1.1. Không giải nén JAR. Bộ Assets chỉ dành cho chỉnh sửa. Không cần launcher mới, Jade, OptiFine hoặc mod tải màn hình riêng.
+4. Mở **Options → Client Enhancements** hoặc **Mods → BTW Essentials → Configure**. Nếu muốn chơi hoàn toàn ngoại tuyến, xem phần âm thanh. Addon vẫn hoạt động với dữ liệu âm thanh cục bộ chưa đủ.
+5. Lần chuyển cấu hình cũ tạo `.pre120` nếu chưa có. Các giá trị hợp lệ, phím đã gán và khóa lạ được giữ lại. Tệp không đọc được sẽ được giữ nguyên và tạm ngừng ghi. Khi gặp cảnh báo, đóng game, sao lưu tệp đó rồi khôi phục bản đọc được. Không xóa thư mục skin hay ghi chú.
+
+Trước khi gỡ, hạ phiên bản hoặc đổi tên người chơi, đặt xuống mọi khối đang mang. Nếu gặp trục trặc khi mở menu, đóng game rồi sửa `DELUXE=0` trong tệp cấu hình để trở về menu CE. Dùng `LOADING=0` để tắt cửa sổ tải từ lần khởi động sau.
+
+## Các trang mới
+
+| Trang | Cách dùng |
+| --- | --- |
+| Main Menu | Bật giao diện Deluxe, nhân vật, hướng nhìn, chuyển động nhẹ, nền nút, vùng mờ và giới hạn FPS menu 30–120, mặc định 60. Kéo nhân vật để xoay. Dùng Tab, phím mũi tên, Enter hoặc Space. Nhấn L để chọn ngôn ngữ. |
+| Animated Background | Chọn Deluxe Animated, Deluxe Static hoặc Classic Panorama. Mặc định Medium. Thử Low hoặc nền tĩnh khi tải GPU cao. Có thể tắt chuyển động và từng nhóm hiệu ứng. |
+| Information HUD | H bật hoặc tắt bảng mục tiêu. Giữ phím cúi để xem thêm. Chỉnh độ lệch từ trên xuống, cỡ 60–150%, độ đậm 35–100% và từng nhóm thông tin. Tên và biểu tượng lấy từ game. Trường thiếu dữ liệu được ẩn. |
+| Carry On | Bật nhấc khối và danh sách ba loại cho phép. Máy chủ quyết định loại khối và tốc độ, mặc định còn 65% đầu vào di chuyển. |
+| Loading Screen | Thay đổi có hiệu lực lần mở tiếp theo. Phần trăm chỉ tính trong lượt khởi tạo addon đo được. Nếu có Gaming32 `mod-loading-screen`, cửa sổ riêng của Essentials sẽ nhường chỗ. |
+
+Bấm để tăng, giữ Shift và bấm để giảm giá trị. Đóng bằng Done hoặc Esc để lưu. Trang Mods tìm theo tên hoặc ID, cuộn riêng danh sách và mô tả. Nút cấu hình chỉ mở cho BTW Essentials. Không thể gỡ mod khi game đang chạy.
+
+![Lửa trại và thông tin món đang nướng trong game](docs/clarity/heat.png)
+
+## Carry On và chơi mạng
+
+**Thử trên bản sao thế giới trước.** Chọn ô tay trống. Trong sinh tồn cần có khả năng thu khối hoặc dụng cụ phù hợp trên thanh nhanh. Cúi và nhấp phải lên rương đơn đã đóng hoặc bàn chế tạo. Nhấp phải vào mặt đỡ để đặt ở ô trống, cùng chiều không gian. Để trả về, gán phím hoàn trả trong Controls rồi nhắm mặt đỡ của vị trí ban đầu. Khi đã gán phím nhấc riêng, dùng phím đó trong lúc cúi. Hai phím riêng mặc định chưa gán. Chỉ máy khách của người mang dựng mô hình khối.
+
+- Chủ thế giới tích hợp được phép dùng. Trên máy chủ riêng cần cùng bản, `online-mode=true` và quyền OP. Khách LAN, người chơi thường và máy chủ không xác thực không được nhấc. Khi máy chủ thiếu addon, không gửi yêu cầu Carry On hoặc dò thông tin bổ sung. Các phần menu và tiện ích cá nhân vẫn dùng được.
+- Máy chủ riêng đọc `config/archive-essentials.properties` khi khởi động. Khi thiếu tệp có thể tạo thủ công bằng UTF-8. Các dòng mặc định cho tính năng này nằm dưới đây. Đặt 0 để chặn từng loại. Chỉ bật lò nguội sau khi thử trên bản sao. Lò đang cháy hoặc còn tiến trình, rương đôi, khối có người truy cập, máy đang chạy, cấu trúc nhiều khối và loại chưa kiểm chứng đều bị chặn. Không có cơ chế ép cho phép ID tùy ý.
+- Máy chủ xem lại tầm với, góc nhìn, mặt, quyền sửa, khối đỡ và va chạm. Máy chủ lưu NBT, không nhận nội dung rương từ máy khách. Tốc độ là điều chỉnh điều khiển ở client, không phải biện pháp chống gian lận. Chưa kiểm chứng với mod phân quyền hoặc bảo vệ đất bên thứ ba.
+
+```properties
+CARRY=1
+CHESTS=1
+BENCHES=1
+FURNACES=0
+SPEED=65
+```
+
+**Khôi phục an toàn.** Mỗi người có nhật ký `<world>/data/essentials-<UUID theo tên>.dat` khi di chuyển khối. Trạng thái `HELD` tiếp tục khi đăng nhập cùng tên. Nếu đổi chiều, quay về chiều ban đầu để đặt. Nếu có thông báo khóa, đóng game hoặc dừng máy chủ rồi sao chép toàn bộ thế giới, gồm cả data và region. Không xóa nhật ký và không đặt bản sao vật phẩm. Trạng thái `TAKING` hoặc `PLACING` bị ngắt phải đối chiếu dữ liệu các ô nguồn và đích, hoặc khôi phục toàn bộ thế giới từ cùng bản sao lưu. Ghi chunk và nhật ký là hai thao tác riêng, chưa bảo đảm an toàn tuyệt đối khi mất điện. Việc chờ ghi có thể gây khựng trên ổ chậm.
 
 ## Phím và cách dùng
 
@@ -86,14 +122,14 @@ Cần **JDK 17 hoặc 21**. Đặt `JAVA_HOME` trỏ tới thư mục JDK nếu 
 Trên Linux hoặc macOS dùng `./gradlew clean build`. Lần đầu Gradle tải bộ công cụ và bảy dependency khóa bằng SHA-256, gồm cả Minecraft client và BTW intermediary từ nguồn phát hành. Các lần sau có thể build từ cache. Thư mục `.btw-dev` chỉ phục vụ biên dịch. JAR cài vào game nằm tại
 
 ```text
-build/libs/BTW-Essentials-1.1.0.jar
+build/libs/BTW-Essentials-1.2.0.jar
 ```
 
-Gradle Wrapper 8.6 và Tiny Remapper lấy từ template cộng đồng. Project dùng entrypoint `btw:addon`, `api.BTWAddon`, debug registry và client Mixins. Tác vụ `prepareClient` ghép các lớp CE lên đúng client 1.6.4 và remap sang tên của bộ mappings BTW 1.0.3. `remapJar` đưa addon cùng các selector Mixin về namespace intermediary khi phát hành. Các bước chạy trong project để tách biệt với game và cache Minecraft của người dùng. `regressionChecks` kiểm tra độ sáng, cấu hình cũ, xử lý PNG, ghi chú, trình soạn thảo, danh mục âm thanh, kiểm tra toàn vẹn và bộ nhớ đệm. Có thể kiểm chứng lại chỉ mục trực tuyến bằng Python 3.9+ với `python tools/verify_index.py`. Đây là bước tùy chọn cho người phát triển.
+Gradle Wrapper 8.6 và Tiny Remapper lấy từ template cộng đồng. Project dùng entrypoint `btw:addon`, `api.BTWAddon`, debug registry và Mixins chung cùng Mixins riêng cho máy khách. Tác vụ `prepareClient` ghép các lớp CE lên đúng client 1.6.4 và remap sang tên của bộ mappings BTW 1.0.3. `remapJar` đưa addon cùng các selector Mixin về namespace intermediary khi phát hành. Các bước chạy trong project để tách biệt với game và cache Minecraft của người dùng. `regressionChecks` kiểm tra độ sáng, cấu hình cũ, xử lý PNG, ghi chú, trình soạn thảo, danh mục âm thanh, kiểm tra toàn vẹn và bộ nhớ đệm. Có thể kiểm chứng lại chỉ mục trực tuyến bằng Python 3.9+ với `python tools/verify_index.py`. Đây là bước tùy chọn cho người phát triển.
 
 Tên hiển thị là **BTW Essentials**. Tên định danh yêu cầu **Archive.Essentials** nằm trong metadata và BTW addon prefix. Fabric Loader dùng ID **archive_essentials** vì ID kỹ thuật chỉ nhận chữ thường và các ký tự hợp lệ.
 
-Xem [danh mục âm thanh và cơ chế đăng ký](docs/SOUNDS.md), [báo cáo kiểm thử](docs/TESTING.md), [thay đổi](CHANGELOG.md) và [nguồn tài nguyên](docs/RESOURCES.md).
+Xem [danh mục âm thanh và cơ chế đăng ký](docs/SOUNDS.md), [báo cáo kiểm thử](TEST_REPORT.md), [thay đổi](CHANGELOG.md) và [nguồn tài nguyên](docs/RESOURCES.md).
 
 ## Giấy phép
 

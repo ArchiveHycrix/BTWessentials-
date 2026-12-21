@@ -47,7 +47,7 @@ final class OptionsPage extends Page {
         if(page==0){buttonList.add(new BrightnessSlider(80,cx-100,y));y+=26;}
         for(int i=0;i<options.length;i++){
             Object item=options[i];
-            GuiButton b=button(i,cx-152+i%2*154,y+i/2*24,150,names[i]+": "+value(item));
+            GuiButton b=button(i,cx-152+i%2*154,y+i/2*24,150,fit(Text.local(names[i]),135-fontRenderer.getStringWidth(Text.local(value(item))))+": "+Text.local(value(item)));
             if(item==Option.ENTITIES||item==Option.PARTICLES)b.enabled=cfg.on(Option.FPS);
             if(page==0 && i>1)b.enabled=cfg.yes(ZOOM);
         }
@@ -82,7 +82,7 @@ final class OptionsPage extends Page {
             case 7 -> "Use 1 and 2 to turn debug pages.";
             default -> "Shift + click to decrease a value.";
         };
-        drawCenteredString(fontRenderer,hint,cx,top+151,0xaaaaaa);
+        drawCenteredString(fontRenderer,Text.local(hint),cx,top+151,0xaaaaaa);
         super.drawScreen(x,y,t);
     }
 }

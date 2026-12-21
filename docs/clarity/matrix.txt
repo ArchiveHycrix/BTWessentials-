@@ -1,0 +1,36 @@
+QA menu ready
+QA bounds PASS 854x480 scale 0 logical 427x240
+QA bounds PASS 854x480 scale 1 logical 854x480
+QA bounds PASS 854x480 scale 2 logical 427x240
+QA bounds PASS 854x480 scale 3 logical 427x240
+QA bounds PASS 1024x768 scale 0 logical 342x256
+QA bounds PASS 1024x768 scale 1 logical 1024x768
+QA bounds PASS 1024x768 scale 2 logical 512x384
+QA bounds PASS 1024x768 scale 3 logical 342x256
+QA bounds PASS 1280x720 scale 0 logical 427x240
+QA bounds PASS 1280x720 scale 1 logical 1280x720
+QA bounds PASS 1280x720 scale 2 logical 640x360
+QA bounds PASS 1280x720 scale 3 logical 427x240
+QA bounds PASS 1366x768 scale 0 logical 456x256
+QA bounds PASS 1366x768 scale 1 logical 1366x768
+QA bounds PASS 1366x768 scale 2 logical 683x384
+QA bounds PASS 1366x768 scale 3 logical 456x256
+QA bounds PASS 1600x900 scale 0 logical 534x300
+QA bounds PASS 1600x900 scale 1 logical 1600x900
+QA bounds PASS 1600x900 scale 2 logical 800x450
+QA bounds PASS 1600x900 scale 3 logical 534x300
+QA bounds PASS 1920x1080 scale 0 logical 480x270
+QA bounds PASS 1920x1080 scale 1 logical 1920x1080
+QA bounds PASS 1920x1080 scale 2 logical 960x540
+QA bounds PASS 1920x1080 scale 3 logical 640x360
+QA bounds PASS 2560x1440 scale 0 logical 427x240
+QA bounds PASS 2560x1440 scale 1 logical 2560x1440
+QA bounds PASS 2560x1440 scale 2 logical 1280x720
+QA bounds PASS 2560x1440 scale 3 logical 854x480
+QA bounds PASS 2520x1080 scale 0 logical 630x270
+QA bounds PASS 2520x1080 scale 1 logical 2520x1080
+QA bounds PASS 2520x1080 scale 2 logical 1260x540
+QA bounds PASS 2520x1080 scale 3 logical 840x360
+QA static
+QA panorama
+QA matrix done

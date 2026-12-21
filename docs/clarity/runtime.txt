@@ -1,0 +1,336 @@
+--- run2 ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: HUD and settings ready
+INFO: Validated locally=0, missing=354, network permitted=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=0
+QA server aim pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA server survival pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA axe true
+QA server axe pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA server linked pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA tick 180 gui=none focus=true pos=91.53999999910593 yaw=0.0 pitch=20.0 target=6,90,8 face=2 held=0 msg=2
+QA server check pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA server unlink pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA tick 220 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=20.0 target=6,90,8 face=2 held=0 msg=0
+QA tick 260 gui=none focus=true pos=91.53999999910593 yaw=0.0 pitch=20.0 target=- held=54 msg=1
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA tick 300 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=20.0 target=- held=54 msg=0
+--- run3 ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: HUD and settings ready
+INFO: Validated locally=0, missing=354, network permitted=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=91.62000000476837 yaw=0.0 pitch=20.0 target=- held=54 msg=0
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA used true
+QA tick 120 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=1
+QA server check pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA server furnace pos=90.0 hand=null sneak=false world=0 id=61 meta=2 harvest=false
+QA tick 160 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=0
+QA server fire pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA server brick pos=90.0 hand=null sneak=false world=0 id=1017 meta=0 harvest=false
+INFO: Shared key: Sprint / Alternative Use
+--- finalplay ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: Loaded local skin (slim, 64x64)
+INFO: HUD and settings ready
+INFO: Validated locally=354, missing=0, network permitted=false
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA server aim pos=90.0 hand=null sneak=false world=0 id=1017 meta=2 harvest=false
+QA server chest pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 120 gui=none focus=true pos=91.53999999910593 yaw=0.0 pitch=20.0 target=- held=54 msg=1
+QA camera 80.0 slot=0 hud=true F1=false
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 160 gui=none focus=true pos=91.62000000476833 yaw=0.0 pitch=20.0 target=- held=54 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA used true
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA chest 6 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 200 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=65.0 target=6,90,6 face=2 held=0 msg=1
+QA used false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA chest 6 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 240 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,6 face=1 held=0 msg=0
+QA server heat pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA chest 6 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA camera 39.725235 slot=0 hud=true F1=false
+QA camera 20.0 slot=0 hud=true F1=false
+QA camera 16.0 slot=0 hud=true F1=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA camera 80.0 slot=0 hud=false F1=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA camera 80.0 slot=0 hud=true F1=true
+QA camera 80.0 slot=0 hud=true F1=false
+QA server clear pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA chest 6 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA server cow pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA chest 6 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+--- safety ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: Loaded local skin (slim, 64x64)
+INFO: HUD and settings ready
+INFO: Validated locally=354, missing=0, network permitted=false
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=91.62000000476837 yaw=0.0 pitch=20.0 target=- held=0 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server chest pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 120 gui=none focus=true pos=91.53999999910593 yaw=0.0 pitch=20.0 target=6,90,8 face=2 held=54 msg=1
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA used true
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 180 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=88.0 target=6,89,5 face=1 held=54 msg=2
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA cancel true
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 220 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=1
+QA server check pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 280 gui=none focus=true pos=91.53999999910593 yaw=0.0 pitch=20.0 target=6,90,8 face=2 held=0 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 300 gui=none focus=true pos=91.53999999910593 yaw=0.0 pitch=20.0 target=6,89,9 face=1 held=54 msg=1
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+2026-12-21 01:05:53 [SERVER] [INFO] Test fell out of the world
+QA server die pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+2026-12-21 01:05:53 [CLIENT] [INFO] [CHAT] Test fell out of the world
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 340 gui=class net.minecraft.class_364 focus=false pos=90.47489330411673 yaw=0.0 pitch=20.0 target=6,89,7 face=1 held=0 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 400 gui=class net.minecraft.class_483 focus=false pos=66.62000000476837 yaw=-180.0 pitch=0.0 target=- held=54 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server check pos=90.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 580 gui=class net.minecraft.class_483 focus=false pos=66.62000000476837 yaw=-180.0 pitch=0.0 target=6,89,9 face=1 held=0 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA server nether pos=91.5 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=-1 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 700 gui=none focus=true pos=5.620000004768372 yaw=0.0 pitch=20.0 target=63,5,-15 face=2 held=54 msg=0
+QA server check pos=4.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server home pos=4.5 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server aim pos=90.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server check pos=90.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA used false
+QA camera 80.0 slot=0 hud=true F1=false
+QA server check pos=90.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA reloaded
+QA camera 80.0 slot=0 hud=true F1=false
+INFO: Validated locally=354, missing=0, network permitted=false
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA camera 80.0 slot=0 hud=true F1=false
+QA full true
+QA camera 80.0 slot=0 hud=true F1=false
+QA full false
+QA camera 80.0 slot=0 hud=true F1=false
+--- resume ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: Loaded local skin (slim, 64x64)
+INFO: HUD and settings ready
+INFO: Validated locally=354, missing=0, network permitted=false
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=91.62000000476837 yaw=0.0 pitch=20.0 target=6,89,9 face=1 held=54 msg=0
+QA camera 80.0 slot=0 hud=true F1=false
+QA server aim pos=90.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA camera 80.0 slot=8 hud=true F1=false
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=8 hud=true F1=false
+QA tick 140 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=1
+QA camera 80.0 slot=8 hud=true F1=false
+QA server check pos=90.0 hand=null sneak=false world=0 id=54 meta=2 harvest=false
+QA chest 8 QA Iron 17xitem.ingotIron@0
+QA camera 80.0 slot=8 hud=true F1=false
+QA tick 180 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,90,8 face=2 held=0 msg=0
+--- pending ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: Loaded local skin (slim, 64x64)
+INFO: HUD and settings ready
+INFO: Validated locally=354, missing=0, network permitted=false
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=91.62000000476837 yaw=0.0 pitch=20.0 target=6,89,9 face=1 held=0 msg=3
+QA camera 80.0 slot=0 hud=true F1=false
+QA server aim pos=90.0 hand=2xitem.fcItemMysteryMeatRaw@0 sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 60 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=20.0 target=6,89,9 face=1 held=0 msg=0
+QA camera 80.0 slot=8 hud=true F1=false
+QA tick 100 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,89,8 face=1 held=0 msg=3
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=8 hud=true F1=false
+QA used false
+QA camera 80.0 slot=8 hud=true F1=false
+QA tick 140 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,89,8 face=1 held=0 msg=0
+QA camera 80.0 slot=8 hud=true F1=false
+QA server check pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=8 hud=true F1=false
+QA tick 180 gui=none focus=true pos=91.62000000476837 yaw=0.0 pitch=30.0 target=6,89,8 face=1 held=0 msg=3
+--- regress ---
+INFO: Shared key: Sprint / Alternative Use
+INFO: Loaded local skin (slim, 64x64)
+INFO: HUD and settings ready
+INFO: Validated locally=354, missing=0, network permitted=false
+INFO: Sound Assets Ready — Legacy: 354/354    BTW: 34/34, downloaded=0, added pool entries (including numbered keys)=660, unresolved=0 []
+QA move 1017.5 Y=4.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA tick 20 gui=class net.minecraft.class_483 focus=false pos=5.620000004768372 yaw=0.0 pitch=0.0 target=- held=0 msg=0
+QA move 1017.5 Y=4.0 sneak=false sprint=false jump=false
+QA move 5.5 Y=89.90199999809265 sneak=false sprint=false jump=false
+QA move 5.5 Y=89.6079999923706 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=89.31399998664854 sneak=false sprint=false jump=false
+QA move 5.5 Y=89.01999998092649 sneak=false sprint=false jump=false
+QA move 5.5 Y=88.72599997520443 sneak=false sprint=false jump=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA server survival pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+INFO: Loaded local skin (wide, 64x64)
+QA applied wide/wide.png
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+INFO: Loaded local skin (wide, 64x32)
+QA applied wide/legacy.png
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+INFO: Loaded local skin (slim, 64x64)
+QA applied slim/slim.png
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA reset null
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA modes 0
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA move 5.5 Y=90.0 sneak=true sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=true sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=true sprint=false jump=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA move 6.016277605365771 Y=90.0 sneak=false sprint=false jump=false
+QA move 6.905800277404173 Y=90.0 sneak=false sprint=true jump=false
+QA move 7.896374534097731 Y=90.0 sneak=false sprint=true jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 8.903397097962067 Y=90.0 sneak=false sprint=true jump=false
+QA move 9.877816964098166 Y=90.0 sneak=false sprint=false jump=false
+QA move 10.697546278066843 Y=90.0 sneak=false sprint=false jump=false
+QA move 10.965301251673267 Y=90.0 sneak=false sprint=false jump=false
+QA move 11.008884101634617 Y=90.0 sneak=false sprint=false jump=false
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA modes 1
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA move 5.5 Y=90.0 sneak=true sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=true sprint=false jump=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA move 5.799409573070788 Y=90.0 sneak=false sprint=false jump=false
+QA move 6.588571894914373 Y=90.0 sneak=false sprint=true jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 7.562810357632958 Y=90.0 sneak=false sprint=true jump=false
+QA move 8.17794143673352 Y=90.0 sneak=false sprint=false jump=false
+QA move 8.27806717918344 Y=90.0 sneak=false sprint=false jump=false
+QA move 8.286904804025411 Y=90.0 sneak=false sprint=false jump=false
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA modes 0
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA autojump enabled
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA server stone pos=90.0 hand=null sneak=false world=0 id=1 meta=0 harvest=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 5.5 Y=90.0 sneak=false sprint=false jump=false
+QA move 5.6175999864935875 Y=90.0 sneak=false sprint=false jump=false
+QA move 6.252287551246048 Y=90.0 sneak=false sprint=false jump=false
+QA move 7.006200626987165 Y=90.0 sneak=false sprint=false jump=false
+QA move 7.699999988079071 Y=90.41999998688698 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 7.757035989269555 Y=91.16610926093821 sneak=false sprint=false jump=false
+QA move 7.961016955696934 Y=91.1707870772188 sneak=false sprint=false jump=false
+QA move 8.373731382357935 Y=91.0 sneak=false sprint=false jump=false
+QA move 8.987245798365064 Y=91.0 sneak=false sprint=false jump=false
+QA move 9.122166840029493 Y=91.0 sneak=false sprint=false jump=false
+QA server check pos=91.0 hand=null sneak=false world=0 id=1 meta=0 harvest=false
+QA move 9.14057790901205 Y=91.0 sneak=false sprint=false jump=false
+QA camera 80.0 slot=0 hud=true F1=false
+QA move 9.14057790901205 Y=91.0 sneak=false sprint=false jump=false
+--- dedicated vanilla ---
+2026-12-21 01:00:42 [INFO] Done (1.170s)! For help, type "help" or "?"
+2026-12-21 01:00:52 [INFO] Test joined the game
+2026-12-21 01:01:18 [INFO] Stopping server
+2026-12-21 01:01:18 [INFO] Stopping server
+--- dedicated retest ---
+BTW Essentials 1.2.0 (Archive.Essentials) initialized
+2026-12-21 01:02:24 [INFO] BTW Essentials 1.2.0 (Archive.Essentials) initialized
+2026-12-21 01:02:25 [INFO] Done (0.879s)! For help, type "help" or "?"
+2026-12-21 01:02:35 [INFO] Test joined the game
+2026-12-21 01:03:04 [INFO] Stopping server
+2026-12-21 01:03:04 [INFO] Stopping server
+QA server aim pos=90.0 hand=null sneak=false world=0 id=0 meta=0 harvest=false
+QA fire 1xitem.porkchopRaw@0 counter=1955 burning=false cooking=true
+QA server heat pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA fire 1xitem.porkchopRaw@0 counter=1985 burning=false cooking=true
+QA server check pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA fire 1xitem.porkchopRaw@0 counter=4785 burning=false cooking=true
+QA server near pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA fire 1xitem.porkchopCooked@0 counter=0 burning=false cooking=false
+QA server check pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA fire 1xitem.porkchopRaw@0 counter=1955 burning=false cooking=true
+QA server burn pos=90.0 hand=null sneak=false world=0 id=1015 meta=0 harvest=false
+QA fire 1xitem.porkchopRaw@0 counter=1990 burning=true cooking=true
+QA server check pos=90.0 hand=null sneak=false world=0 id=1016 meta=0 harvest=false

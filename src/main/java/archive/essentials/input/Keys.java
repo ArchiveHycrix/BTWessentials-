@@ -11,8 +11,8 @@ import static archive.essentials.Settings.CLIENT;
 import static archive.essentials.Settings.Opt.*;
 
 public final class Keys {
-    public static final Opt[] BINDS={NOTES_KEY,ZOOM_KEY,F3_KEY,SPRINT_KEY,SNEAK_KEY};
-    public static final String[] LABELS={"BTW Notes","Zoom","Better F3","Sprint","Sneak"};
+    public static final Opt[] BINDS={NOTES_KEY,ZOOM_KEY,F3_KEY,SPRINT_KEY,SNEAK_KEY,INFO_KEY,CARRY_KEY,RETURN_KEY};
+    public static final String[] LABELS={"BTW Notes","Zoom","Better F3","Sprint","Sneak","Info HUD","Carry (Sneak)","Return cargo"};
     private static boolean sprint,sneak,owned,open,permit;
     private static EntityPlayerSP last;
     public static int code(Minecraft mc,Opt action) {
@@ -63,6 +63,8 @@ public final class Keys {
         if(!permit || key==0 || !playing(mc) || Keyboard.isRepeatEvent()) return;
         if(key!=Keyboard.KEY_F3 && Keyboard.isKeyDown(Keyboard.KEY_F3))return;
         if(key==code(mc,NOTES_KEY)) {open=true; return;}
+        if(key==code(mc,INFO_KEY)){CLIENT.flip(INFO);CLIENT.save();return;}
+        if(key==code(mc,CARRY_KEY)||key==code(mc,RETURN_KEY))archive.essentials.carry.Link.use(mc,true,key==code(mc,RETURN_KEY));
         if(key==code(mc,F3_KEY) && key!=Keyboard.KEY_F3) mc.gameSettings.debugScreenState^=1;
         if(key==code(mc,SPRINT_KEY) && CLIENT.yes(SPRINT_TOGGLE)) sprint=!sprint;
         if(key==code(mc,SNEAK_KEY) && CLIENT.yes(SNEAK_TOGGLE)) sneak=!sneak;

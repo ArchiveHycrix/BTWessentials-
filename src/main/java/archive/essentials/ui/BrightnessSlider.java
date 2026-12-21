@@ -10,7 +10,7 @@ final class BrightnessSlider extends GuiButton {
         super(id, x, y, 200, 20, "");
         label();
     }
-    private void label() { displayString = "Brightness: " + Settings.CLIENT.brightness() + "%"; }
+    private void label() { displayString = archive.essentials.Text.tr("Brightness: ","Độ sáng: ") + Settings.CLIENT.brightness() + "%"; }
     private void move(int mouseX) {
         Settings.CLIENT.brightness(Math.round(100f * (mouseX-xPosition-4) / (width-8)));
         label();

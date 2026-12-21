@@ -1,5 +1,7 @@
 package archive.essentials;
 
+import api.client.debug.DebugRegistryUtils;
+import net.fabricmc.loader.api.FabricLoader;
 import java.nio.file.Path;
 import java.util.logging.Logger;
 import net.minecraft.src.*;
@@ -12,9 +14,16 @@ public final class Client {
     public static Path home;
     private static boolean initialized;
     public interface Info { int essentials$fps(); ServerData essentials$server(); }
+    public static void install(){
+        archive.essentials.audio.MobAudio.initialize(FabricLoader.getInstance().getGameDir());
+        setup(FabricLoader.getInstance().getGameDir());
+        var section = DebugRegistryUtils.registerSection(
+            new ResourceLocation("archive_essentials", "position"), DebugRegistryUtils.Side.LEFT);
+        section.addEntry(Coordinates::lines);
+    }
     public static void setup(Path game) {
         home=game.resolve("btw-essentials");
-        LOG.info("BTW Essentials 1.1.0 client initialized. Local data at "+home);
+        LOG.info("BTW Essentials 1.2.0 client initialized. Local data at "+home);
     }
     public static void tick(Minecraft mc) {
         if (home==null) return;
